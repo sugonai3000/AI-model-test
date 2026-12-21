@@ -1,0 +1,16 @@
+name: deepseek-v41-deploy
+category: 03-models
+version: 1.0.0
+maintainer: null
+contributors: []
+common:
+- check_weights.py
+validation:
+  status: pending
+  last_verified: null
+  verified_by: null
+  evidence: null
+model: DeepSeek V4.1
+weights: DeepSeek-V4.1-Flash-1017-Channel-FP8-w8a8
+image: SGLang，现有容器提供
+topology: Docker 或 Kubernetes 1P1D

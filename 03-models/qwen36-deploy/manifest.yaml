@@ -1,0 +1,16 @@
+name: qwen36-deploy
+category: 03-models
+version: 1.0.0
+maintainer: null
+contributors: []
+common:
+- check_weights.py
+validation:
+  status: pending
+  last_verified: null
+  verified_by: null
+  evidence: null
+model: Qwen3.6
+weights: Qwen3.6-35B-A3B-FP8
+image: SGLang，镜像待核
+topology: 可配置 TP

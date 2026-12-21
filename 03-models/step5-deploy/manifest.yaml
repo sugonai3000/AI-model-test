@@ -1,0 +1,16 @@
+name: step5-deploy
+category: 03-models
+version: 1.0.0
+maintainer: null
+contributors: []
+common:
+- check_weights.py
+validation:
+  status: pending
+  last_verified: null
+  verified_by: null
+  evidence: null
+model: Step5
+weights: Step5-Channel-FP8-w8a8
+image: vLLM，IMAGE 默认空
+topology: 四节点混部

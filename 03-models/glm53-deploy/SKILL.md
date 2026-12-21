@@ -5,6 +5,8 @@ description: 部署和巡检 GLM-5.3 的 Docker FP8、Kubernetes PD 和 W4A8 3P1
 
 # GLM-5.3 多机 PD 分离
 
+**GLM-5.3-Channel-FP8-w8a8-1015** · SGLang 0.5.18 · glm5.3_v1111 · [版本与配置](references/compatibility.md)
+
 以下数值来自随包脚本。先核对资源归属和已有服务，仅在获得授权后创建容器、启停进程或发送测试请求。
 
 ## 选择启动入口
@@ -48,3 +50,6 @@ bash scripts/verify_service.sh
 ## 排障
 
 后端未就绪先看各 rank 的首个异常和通信网卡。后端正常但 Router 不通时查启动器输出的日志目录及 router.out，逐个比对注册 IP 与 HTTP 端口。高并发停滞时先保存 P、D 两端同一时段的日志，暂停加压。回退前核对停止脚本匹配范围和容器归属。
+## 随包权重检查
+
+独立包解压后在技能目录执行 `python common/check_weights.py /path/to/model.safetensors.index.json`。源码版从仓库根目录执行同一命令。仅适用于提供分片索引的权重。

@@ -5,6 +5,8 @@ description: 部署和巡检 DeepSeek V4.1 Flash-1017 W8A8 的 SGLang 1P1D 服�
 
 # DeepSeek V4.1 1P1D 部署
 
+**DeepSeek-V4.1-Flash-1017-Channel-FP8-w8a8** · SGLang，现有容器提供 · [版本与配置](references/compatibility.md)
+
 现场已完成 Docker 1P1D 部署。以下操作以仓库随附的 Flash-1017 脚本为准。现场原始启动器与随包脚本的版本一致性尚未核实。已有服务先查状态，避免重复启动。
 
 ## 选择运行环境
@@ -31,3 +33,6 @@ description: 部署和巡检 DeepSeek V4.1 Flash-1017 W8A8 的 SGLang 1P1D 服�
 核对 Router 注册的 P、D 地址和 /v1/models 中的 MODEL_NAME。经授权从 Router 发起一条短请求，确认返回首 token 并正常结束。记录各节点角色、实际端口、缓存开关、日志位置和验证结果。
 
 若只有单侧注册，先查对应首节点 API 与 Router 地址。若请求卡住，保留同一时间段各 rank 日志，核对握手端口和 RDMA 设备。共享环境禁止直接运行 start.sh stop，该分支会按进程名批量强杀 SGLang。回退前先摘流，确认归属后仅停止本次部署的进程。
+## 随包权重检查
+
+独立包解压后在技能目录执行 `python common/check_weights.py /path/to/model.safetensors.index.json`。源码版从仓库根目录执行同一命令。仅适用于提供分片索引的权重。

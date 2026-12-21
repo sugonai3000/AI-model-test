@@ -1,0 +1,16 @@
+name: kimi26-deploy
+category: 03-models
+version: 1.0.0
+maintainer: null
+contributors: []
+common:
+- check_weights.py
+validation:
+  status: pending
+  last_verified: null
+  verified_by: null
+  evidence: null
+model: Kimi K2.6
+weights: Kimi-K2.6-w4a16
+image: SGLang 0.5.10rc0 / DTK 26.04
+topology: 单机 TP8

@@ -5,6 +5,8 @@ description: 使用 vLLM 部署 Step5 FP8 W8A8 四节点混部实例，切换性
 
 # Step5 四节点混部
 
+**Step5-Channel-FP8-w8a8** · vLLM，IMAGE 默认空 · [版本与配置](references/compatibility.md)
+
 以下数值来自随包脚本。先核对资源归属和已有服务，仅在获得授权后创建容器、启停进程或发送测试请求。
 
 ## 拓扑与运行模式
@@ -54,3 +56,6 @@ curl -fsS --max-time 120 "$BASE/v1/chat/completions" \
 ~~~
 
 检查返回的 choices、正文和 finish_reason。若因长度截断且正文为空，增加输出预算后复查。记录镜像版本、权重路径、启动参数、返回状态和日志位置。
+## 随包权重检查
+
+独立包解压后在技能目录执行 `python common/check_weights.py /path/to/model.safetensors.index.json`。源码版从仓库根目录执行同一命令。仅适用于提供分片索引的权重。
