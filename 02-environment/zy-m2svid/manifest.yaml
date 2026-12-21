@@ -1,0 +1,11 @@
+name: zy-m2svid
+category: 02-environment
+version: 1.0.0
+maintainer: null
+contributors: []
+common: []
+validation:
+  status: pending
+  last_verified: null
+  verified_by: null
+  evidence: null

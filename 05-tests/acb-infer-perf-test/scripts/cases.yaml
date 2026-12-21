@@ -1,0 +1,118 @@
+# ══════════════════════════════════════════════════════════════════════════
+# 6.2 在线推理性能测试 —— 用例矩阵
+#
+# 依据《超节点系统测试方案-0915》6.2 节：
+#   · 场景：整柜 PD 分离，定长（1K/8K/64K/128K，OSL=1K）+ agentic 模拟
+#   · 并发：从 1 起，按 2 的 n 次方递增，MAX 处按 10 为单位细化
+#   · 数据量：NUM_PROMPTS = CONC × 10
+#   · 成功率必须 100%
+#   · SLO：定长 1K/8K p90 TTFT≤5s；64K/128K p90 TTFT≤15s；
+#          agentic p90 TTFT≤10s；所有场景 p90 TPOT≤30ms
+#
+# 改测试范围只改这个文件，脚本不用动。
+# ══════════════════════════════════════════════════════════════════════════
+
+# ── 被测服务（当前生效的那一个）──────────────────────────────────────────
+target:
+  api_url: "http://<VIP>:<port>/v1"
+  model: "<served-model-name>"
+  # 测试容器里实际可读的 tokenizer 目录（用于精确构造输入 token 数）
+  # tokenizer 取自推理容器内的模型目录，
+  # 已复制到共享盘（测试容器里没有模型目录，且必须带 config.json，
+  # 否则 transformers 5.x 会把绝对路径当 HF repo id 解析而报错）
+  tokenizer_path: "/public/home/<user>/tokenizer"
+  # 压测后端：InferenceX 官方 benchmark_serving.py 的包加载入口（相对导入适配）
+  inferencex_path: "/public/home/<user>/inferencex/inferencex-e2e/infx/bench_serving/_acb_bench_serving.py"
+  infer_backend: "openai-chat"          # OpenAI 协议
+  infer_endpoint: "/chat/completions"
+  skip_api_check: false                  # 正式测试走健康探测
+  api_key: "EMPTY"
+  # KV cache 指标端点。ACB 默认按 api_url 推导出 http://<addr>:9922/metrics，
+  # 但 9922 是 router（Rust/smg），没有 /metrics 路由 -> 恒 404。
+  # 这里直接指引擎：sglang 加 --enable-metrics 后，Prometheus 端点挂在 8000
+  # 同一个 HTTP server 上（Mount("/metrics")），不是独立端口。
+  # 指 decode head（KV 水位主要在 decode 侧；4 个 decode pod 同构，取 1 个
+  # 作代表，报告里标注采样面为 1/4）。改动引擎 IP 时记得同步这里。
+  metrics_url: "http://<engine-ip>:<port>/metrics"
+
+# ── 全局运行参数 ──────────────────────────────────────────────────────────
+run:
+  output_root: "./outputs/perf"          # 每个用例在该目录下独立子目录
+  # 2ⁿ 并发阶梯。方案要求从 1 起；上限按机器能力调。
+  # 128K 场景建议单独调小（见 TC-6.2-04 的 override）。
+  concurrency: [1, 2, 4, 8, 16, 32, 64, 128, 256]
+  num_prompts_per_conc: 10               # 方案硬性：每档请求数 = 并发 × 10
+  metric_percentiles: [90, 99]           # 方案 6.2.5 要 P90/P99（Median 自带）
+  server_metrics: true                   # 采 KV cache / 服务端指标
+  metrics_interval_sec: 2.0
+  save_raw_perf_details: true            # 保留每档结果 JSON + 原生日志
+  max_consecutive_failures: 3            # 连续失败熔断，避免引擎挂了空跑整晚
+  timeout: 0                             # 单档超时（秒），0 = 不限
+
+# ── 用例 ──────────────────────────────────────────────────────────────────
+# perf_mode 说明：
+#   standard —— random 输入输出，prefix=0 即「无共享前缀 → 关闭前缀缓存」
+#   prefill  —— 只看 TTFT，OSL=1
+#   decode   —— 带共享前缀预热
+#   agentic  —— 多轮 trace 回放（独立引擎，参数不同）
+cases:
+
+  - id: TC-6.2-01
+    title: "定长 1K / OSL 1K"
+    perf_mode: standard
+    isl: [1024]
+    osl: 1024
+    prefix: 0                            # 0 = 关闭前缀缓存（方案要求）
+    ttft_p90_ms: 5000
+    tpot_p90_ms: 30
+
+  - id: TC-6.2-02
+    title: "定长 8K / OSL 1K"
+    perf_mode: standard
+    isl: [8192]
+    osl: 1024
+    prefix: 0
+    ttft_p90_ms: 5000
+    tpot_p90_ms: 30
+
+  - id: TC-6.2-03
+    title: "定长 64K / OSL 1K"
+    perf_mode: standard
+    isl: [65536]
+    osl: 1024
+    prefix: 0
+    ttft_p90_ms: 15000                   # 长上下文门槛放宽到 15s
+    tpot_p90_ms: 30
+    # 64K 下 256 并发极易把显存打爆，先收敛到 64，跑通后再往上加
+    concurrency: [1, 2, 4, 8, 16, 32, 64]
+
+  - id: TC-6.2-04
+    title: "定长 128K / OSL 1K"
+    perf_mode: standard
+    isl: [131072]
+    osl: 1024
+    prefix: 0
+    ttft_p90_ms: 15000
+    tpot_p90_ms: 30
+    concurrency: [1, 2, 4, 8, 16, 32]    # 128K 起步更要保守
+
+  # agentic 前置物：aiperf venv（0.13.0 + datasets）+ HF_HOME 语料（快照 + baked 缓存）。
+  # 见 references/agentic.md；先跑 agentic_smoke.yaml 验通，再跑这条。
+  - id: TC-6.2-05
+    title: "agentic 多轮（开启前缀缓存）"
+    perf_mode: agentic
+    ttft_p90_ms: 10000
+    tpot_p90_ms: 30
+    concurrency: [1, 2, 4, 8, 16, 32]
+    agentic:
+      duration_seconds: 1800             # 场景下限 900 s，低于它要同时给 allow_short_duration
+      warmup_requests_per_lane: 10       # 按请求数预热，把前缀缓存压起来
+      warmup_grace_period: 1800          # 预热总时长上限（预热 + 加压合计）
+      # auto = 服务上下文 ≥256K 选全量语料，否则选 256k。
+      # 机器上只 bake 了 256k 的话就写死下面这个别名，别用 auto。
+      trace_dataset: semianalysis_cc_traces_weka_062126_256k
+      max_context_length: 131072         # 远程模式必填，取服务最大上下文
+      hf_home: "/data/hf/agentic-hf-cache"      # 不填则继承 $HF_HOME；都空会退回 ~/.cache
+      corpus_offline: always             # 无外网机器必须 always，否则每档白等 ~85 s
+      aiperf_cli: "/data/aiperf-venv/bin/aiperf"
+      failed_request_threshold: 0.01

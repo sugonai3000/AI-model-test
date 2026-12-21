@@ -1,0 +1,50 @@
+target:
+  api_url: http://1.2.3.4:9922/v1
+  model: glm5.3-fp8
+  tokenizer_path: /public/home/USER/1030/tokenizer
+  inferencex_path: /public/home/USER/1030/inferencex/inferencex-e2e/infx/bench_serving/_acb_bench_serving.py
+  infer_backend: openai-chat
+  infer_endpoint: /chat/completions
+  skip_api_check: false
+  api_key: EMPTY
+  metrics_url: http://1.2.3.4:8000/metrics
+run:
+  output_root: ./outputs/agentic
+  concurrency:
+  - 1
+  - 2
+  - 4
+  - 8
+  - 16
+  - 32
+  - 64
+  - 128
+  - 256
+  num_prompts_per_conc: 10
+  metric_percentiles:
+  - 90
+  - 99
+  server_metrics: true
+  metrics_interval_sec: 2.0
+  save_raw_perf_details: true
+  max_consecutive_failures: 3
+  timeout: 0
+cases:
+- id: TC-6.2-05S
+  title: agentic 冒烟（300s / c=1）
+  perf_mode: agentic
+  ttft_p90_ms: 10000
+  tpot_p90_ms: 30
+  concurrency:
+  - 1
+  agentic:
+    duration_seconds: 300
+    allow_short_duration: true
+    warmup_requests_per_lane: 2
+    warmup_grace_period: 600
+    trace_dataset: semianalysis_cc_traces_weka_062126_256k
+    max_context_length: 131072
+    hf_home: /public/home/USER/1030/agentic-hf-cache
+    corpus_offline: always
+    aiperf_cli: /public/home/USER/1030/agentic-env/bin/aiperf
+    failed_request_threshold: 0.05
