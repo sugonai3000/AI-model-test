@@ -1,21 +1,56 @@
 ---
 name: step5-deploy
-description: Step5 部署。适用于混部部署。
+description: 使用 vLLM 部署 Step5 FP8 W8A8 四节点混部实例，切换性能、精度和前缀缓存模式并核验服务。
 ---
 
-## 随包脚本
+# Step5 四节点混部
 
-先替换双下划线账号占位符，核对现场地址、权限和设备占用。未经授权不启停服务。
+以下数值来自随包脚本。先核对资源归属和已有服务，仅在获得授权后创建容器、启停进程或发送测试请求。
 
-进入 scripts，核对 config.env 的节点、设备和容器，先 bash start.sh check，再 DRY=1 bash start.sh up。确认范围后 bash start.sh up，用 bash start.sh status 检查。
+## 拓扑与运行模式
 
-## 历史说明
+一个实例使用四台机器，每台四卡，TP4、DP4、EP16。Prefill 和 Decode 混部。用同一份配置启动所有 rank，避免各节点使用不同的权重、专家表或缓存策略。
 
+| 目标 | 在 scripts 目录执行的启动命令 | 结果解释 |
+|---|---|---|
+| 性能基线 | `MODE=perf PC=0 bash start.sh up` | 关闭前缀缓存，使用模拟接受率 |
+| 重复前缀性能 | `MODE=perf PC=1 bash start.sh up` | 记录前缀长度、预热和命中率 |
+| 精度评估 | `MODE=acc PC=0 bash start.sh up` | 标准拒绝采样，供精度工具调用 |
 
-# Step5 部署
+每次只选一行。性能模式的 MTP 使用 SYNTH_RATES，报告需注明模拟接受率。精度结果只从 acc 模式采集。
 
-核对四节点十六卡布局、并行参数与前缀缓存开关。性能档的固定接受率不可用于精度验收。先检查环境，再按授权启动和验收。
+## 准备集群
 
-## 操作与判定
+1. 进入 scripts，编辑 [config.env](scripts/config.env)。按 rank 顺序核对 IPS、IP_PREFIX、IFACE 和 SSH_USER。不同节点容器名用 CONTAINERS 对齐。其他配置文件仅作参考，start.sh 读取 config.env。
+2. 确认四台容器都能以相同路径访问脚本、MODEL_DIR、TOKENIZER_DIR 和 assets。核对 ep_table.json 与 expert_placement_decode.pt 的来源和适配版本。默认 API 端口 18118、RPC 端口 19292。
+3. 运行 `bash bootstrap.sh probe` 检查连通性、设备、权重和磁盘。已有容器核对 vLLM 版本及挂载。新建时先填写 IMAGE，检查 MOUNTS 和 SHM_SIZE，再执行 `DRY=1 bash bootstrap.sh init`。确认后才运行 `bash bootstrap.sh init`。
 
-四节点混部样例采用 TP4、DP4、EP16。核对布局与当前引擎支持的组合，按节点列出 rank、可见卡及通信地址。把前缀缓存状态写入运行记录。使用已确认的 vLLM 启动模板，先检查模型标识和服务就绪情况，再交给测试任务。记录启动失败的首个 rank 和错误时间。
+## 预检和启动
+
+在 scripts 目录执行。预演仍会连接节点并进入容器，要求容器已运行。
+
+~~~bash
+bash start.sh check
+DRY=1 MODE=perf PC=0 bash start.sh up
+~~~
+
+核对 [serve.sh](scripts/serve.sh) 打印的四个 rank 与模式。选上表对应命令启动，再用 `bash start.sh status` 查看各节点状态。核对 LOG_ROOT 下的日志。默认 MAX_MODEL_LEN 为 140000，BATCH_TOKENS 为 32768，MAX_NUM_SEQS 为 64，三者分别约束上下文、批处理量和序列数量。
+
+## 排障与切换
+
+若有单个 rank 掉队，按 IPS 顺序查容器名、RPC 端口和网卡。加载专家表失败先核对容器内 ASSETS_DIR，尤其注意预演和正式启动时的工作目录。显存不足先降低并发再复测。切换模式前摘流并核对四个容器均归本实例使用，审阅 [停止逻辑](scripts/stop.sh) 后再执行 `bash start.sh stop`。
+
+## 最小推理验收
+
+在可访问服务的终端执行。示例使用本机地址，跨节点时替换为实际 API 地址。先核对模型列表，再将 MODEL 调整为接口返回的模型名。
+
+~~~bash
+BASE=http://127.0.0.1:18118
+MODEL=step5
+curl -fsS --max-time 10 "$BASE/v1/models"
+curl -fsS --max-time 120 "$BASE/v1/chat/completions" \
+  -H 'Content-Type: application/json' \
+  -d "{\"model\":\"$MODEL\",\"messages\":[{\"role\":\"user\",\"content\":\"请用一句话介绍北京。\"}],\"max_tokens\":256}"
+~~~
+
+检查返回的 choices、正文和 finish_reason。若因长度截断且正文为空，增加输出预算后复查。记录镜像版本、权重路径、启动参数、返回状态和日志位置。

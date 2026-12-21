@@ -1,21 +1,50 @@
 ---
 name: glm53-deploy
-description: GLM-5.3 部署。适用于FP8、W4A8参数、W4A8运维、PD工作区生成、补丁核验。
+description: 部署和巡检 GLM-5.3 的 Docker FP8、Kubernetes PD 和 W4A8 3P1D 服务，按权重与编排方式选择入口。
 ---
 
-## 随包脚本
+# GLM-5.3 多机 PD 分离
 
-先替换双下划线账号占位符，核对现场地址、权限和设备占用。未经授权不启停服务。
+以下数值来自随包脚本。先核对资源归属和已有服务，仅在获得授权后创建容器、启停进程或发送测试请求。
 
-FP8 在 fp8 下复制 assets/cluster.env.example 为 cluster.env、assets/nodes.example.tsv 为 nodes.tsv，填好后依次用 bash 运行 scripts/create_containers.sh、scripts/start_all.sh、scripts/verify_service.sh。pd/scripts 是独立编排方案。w4a8/assets 只提供角色脚本，不能复用 FP8 的配置。
+## 选择启动入口
 
-## 历史说明
+| 目录 | 适用场景 | 入口 |
+|---|---|---|
+| [fp8](fp8/scripts/start_all.sh) | Docker 多机 FP8，按节点表组织 P 和 D | 准备配置后创建容器并启动 |
+| [pd](pd/scripts/setup.sh) | Kubernetes 2P1D 示例 | 先生成工作目录，再在其中运行 up.sh |
+| [w4a8](w4a8/assets/prefill.sh) | 已有 W4A8 3P1D 工作区 | 对照角色脚本与通信配置，使用现场编排器 |
 
+P 负责处理输入，D 负责逐步生成输出。先按权重和可用节点选方案。需要比较拓扑时固定输入输出长度、缓存命中率和并发，同时记录首 token 延迟、单卡吞吐及总吞吐。
 
-# GLM-5.3 部署
+## Docker FP8
 
-先确定精度、拓扑和运行环境。FP8 与 W4A8 分别匹配权重和镜像。Docker 和 K8s 启动包分开管理。仅指定补丁版本时核验 PR71。
+从本 Skill 根目录执行。所有节点需能通过 SSH 访问，工作目录按同一路径挂入容器。已有配置先备份，以下命令不会覆盖现有文件。
 
-## 操作与判定
+~~~bash
+cd fp8
+cp -n assets/cluster.env.example cluster.env
+cp -n assets/nodes.example.tsv nodes.tsv
+~~~
 
-登记镜像摘要、量化配置、权重索引和通信设备。3P1D 示例用三组双节点 Prefill 和一组四节点 Decode，每节点四卡。按组核对 rank 唯一性及总卡数。生成启动计划，列出各组地址、端口、并行参数和 Router 注册表。使用目标环境已审核的启动器，启动后比对三个 P 和一个 D 的实际注册状态。失败时保留本次日志，仅回滚本次资源。
+1. 编辑 [集群配置](fp8/assets/cluster.env.example) 的副本。替换账号占位符，核对 IMAGE、IMAGE_TAR、CONTAINER、MODEL_PATH 和 MODEL_MOUNT_SOURCE。逐机确认权重分片、镜像、MPI 库及 NUMA 映射。
+2. 按 [节点表](fp8/assets/nodes.example.tsv) 保留制表符，依次填写主机、角色、实例号、RDMA 地址和 HTTP 地址。同一实例内核对节点顺序。示例 P 为 TP8、EP8、CP8，D 为 TP16、DP16、EP16。按每机四卡计算，每个 P 占两台，每个 D 占四台。
+3. 核对 NCCL_SOCKET_IFNAME、NCCL_IB_DEVICES、NCCL_IB_HCA。检查后端 8000、握手 8998、组内初始化 5123 和 Router 30000 端口是否冲突。以上均为模板值。
+4. 在 fp8 目录按阶段执行。每一步核对日志和返回值，失败即停。
+
+~~~bash
+bash scripts/create_containers.sh
+bash scripts/start_all.sh
+bash scripts/verify_service.sh
+~~~
+
+启动器等待后端，随后创建 Router。即使打印了入口地址，也要核对 Router 的 /health、各组注册数量及一次真实生成。需要工具调用时再运行 [工具调用检查](fp8/scripts/verify_tool_call.sh)。长上下文压测单独授权。
+
+## Kubernetes 和 W4A8
+
+- Kubernetes 先阅读 setup.sh 的节点、命名空间和工作目录配置，运行生成步骤后在生成目录执行 `bash up.sh --dry-run` 检查 Pod。确认八个 Pod 就绪后用 `bash up.sh` 开启前缀缓存，或用 `bash up.sh --nopc` 关闭。避免用 --force 覆盖现有服务。
+- W4A8 示例为三组双节点 P、一组四节点 D。核对 [Prefill](w4a8/assets/prefill.sh)、[Decode](w4a8/assets/decode.sh)、[Router](w4a8/assets/router.sh) 的组地址、rank 和 deepep_cfg48.json。保留脚本内通信优化开关，先单组验证，再逐组注册。随包仅有角色脚本和 [监控脚本](w4a8/scripts/w4a8_monitor.sh)，缺少完整工作区时先补齐现场配置。
+
+## 排障
+
+后端未就绪先看各 rank 的首个异常和通信网卡。后端正常但 Router 不通时查启动器输出的日志目录及 router.out，逐个比对注册 IP 与 HTTP 端口。高并发停滞时先保存 P、D 两端同一时段的日志，暂停加压。回退前核对停止脚本匹配范围和容器归属。

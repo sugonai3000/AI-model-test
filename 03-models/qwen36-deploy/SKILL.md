@@ -1,35 +1,57 @@
 ---
 name: qwen36-deploy
-description: 用于 Qwen3.6-35B-A3B FP8 的可配置 TP 的 SGLang部署、启动参数核对和服务验收。仅适用于该权重规格。
+description: 在已有 SGLang 环境部署 Qwen3.6-35B-A3B FP8，配置可见卡、张量并行、EAGLE 和前缀缓存。其他规格需另行验证。
 ---
 
-## 随包脚本
+# Qwen3.6-35B-A3B FP8 部署
 
-先替换双下划线账号占位符，核对现场地址、权限和设备占用。未经授权不启停服务。
+以下数值来自随包脚本。先核对资源归属和已有服务，仅在获得授权后创建容器、启停进程或发送测试请求。
 
-在已安装 SGLang 的容器中设置 MODEL_PATH、SERVED_MODEL_NAME、HIP_VISIBLE_DEVICES、TP_SIZE、PORT 和 DISABLE_RADIX_CACHE，执行 bash scripts/run_server.sh。该脚本绑定所有接口，先核对访问范围。下方仅为简化示例。
+## 适用范围
 
-## 历史说明
+[run_server.sh](scripts/run_server.sh) 在现有容器或推理环境中直接启动 SGLang。确认权重为 35B-A3B FP8，检查分片索引、分词器、FA3 与 EAGLE 支持。27B 和 Qwen3.8 需要各自的参数依据。
 
+| 环境变量 | 默认值或含义 | 调整原则 |
+|---|---|---|
+| MODEL_PATH | 容器内权重目录 | 从容器内部确认 config.json 和分片可读 |
+| SERVED_MODEL_NAME | API 对外名称 | 客户端与评测配置使用相同名称 |
+| HIP_VISIBLE_DEVICES | 0 | 仅填已分配的设备编号 |
+| TP_SIZE | 1 | 多卡时同步调整可见设备和 TP，确认模型可切分 |
+| DISABLE_RADIX_CACHE | 0 | 0 保留缓存，1 关闭 |
+| PORT | 30000 | 避开同机其他实例 |
 
-# Qwen3.6-35B-A3B FP8
+## 启动
 
-## 部署前
+在 scripts 目录执行下列单卡示例。先按实际挂载修改 MODEL_PATH，核对显存余量。脚本使用 --trust-remote-code 和 0.0.0.0，先确认模型代码来源与网络访问范围。
 
-先用 inference-preflight 核对镜像、权重分片、可用设备、显存与端口。核对权重架构、FA3 和 EAGLE 支持。原脚本默认 TP=1，按分配卡数和显存设置 TP_SIZE。27B 需另核参数，禁止套用 Qwen3.8 脚本。
+~~~bash
+export MODEL_PATH=/public/ai_data/model/Qwen3.6-35B-A3B-FP8
+export SERVED_MODEL_NAME=qwen36-35b-a3b
+export HIP_VISIBLE_DEVICES=0 TP_SIZE=1 PORT=30000
+export DISABLE_RADIX_CACHE=0
+bash run_server.sh
+~~~
 
-## 启动模板
+脚本在前台运行。双卡示例需同时改为 HIP_VISIBLE_DEVICES=0,1 和 TP_SIZE=2。对比 NoPC 时在另一轮启动前设 DISABLE_RADIX_CACHE=1，保持输入样本、请求顺序、并发和输出长度一致。
 
-历史配置尚未在当前环境复测。先在目标容器设定 MODEL_PATH、MODEL_NAME 和 PORT，检查启动器帮助与参数兼容性。仅在授权部署时执行。模板绑定本机，跨容器访问另核监听范围。若要求加载模型自定义代码，先审查来源和版本。
+## 优化和排障
 
-```bash
-sglang serve --model-path "${MODEL_PATH:?}" --served-model-name "${MODEL_NAME:?}" --host 127.0.0.1 --port "${PORT:?}" \
-  --dtype bfloat16 --pp-size 1 --page-size 64 --mem-fraction-static 0.9 --kv-cache-dtype fp8_e4m3 --chunked-prefill-size 16384 \
-  --tp-size "${TP_SIZE:-1}" --attention-backend fa3 --mm-attention-backend fa3 --speculative-algorithm EAGLE --speculative-num-steps 3 --speculative-eagle-topk 1 --speculative-num-draft-tokens 4 --mamba-radix-cache-strategy extra_buffer --enable-metrics --enable-cache-report --tool-call-parser qwen3_coder --reasoning-parser qwen3
-```
+- 脚本使用 bfloat16 计算、fp8_e4m3 KV 缓存、page size 64、分块预填充 16384。权重加载失败先查挂载和量化支持。
+- EAGLE 配置为 3 步、top-k 1、4 个草稿 token。初始化失败先核对框架版本，在工作副本成组移除四个 speculative 参数做对照，并记录配置差异。
+- 缓存策略为 extra_buffer。对比前缀复用时核对启动日志与缓存报告。工具调用使用 qwen3_coder，推理解析使用 qwen3。普通生成通过后另测工具参数能否解析为 JSON、推理内容能否与正文分离。
+- 若显存不足，记录可见设备、TP 和静态显存占比，逐项调整。退回基线时仅停止本次前台进程，并恢复原环境变量。
 
-## 验收与回退
+## 最小推理验收
 
-在同容器另开终端，设置相同 PORT，执行 `curl -fsS "http://127.0.0.1:$PORT/v1/models"` 核对模型名，再发短请求确认生成正常结束。默认保留前缀缓存。NoPC 测试追加 --disable-radix-cache，固定样本和并发。验证普通对话、推理字段和工具调用解析。若投机解码初始化失败，成组移除四项 speculative 参数复测并记录差异。
+在可访问服务的终端执行。示例使用本机地址，跨节点时替换为实际 API 地址。先核对模型列表，再将 MODEL 调整为接口返回的模型名。
 
-记录镜像摘要、卡数、实际参数、日志位置和验收结果。失败时保留首个错误，仅停止本次启动的进程并恢复之前的参数。
+~~~bash
+BASE=http://127.0.0.1:30000
+MODEL=qwen36-35b-a3b
+curl -fsS --max-time 10 "$BASE/v1/models"
+curl -fsS --max-time 120 "$BASE/v1/chat/completions" \
+  -H 'Content-Type: application/json' \
+  -d "{\"model\":\"$MODEL\",\"messages\":[{\"role\":\"user\",\"content\":\"请用一句话介绍北京。\"}],\"max_tokens\":256}"
+~~~
+
+检查返回的 choices、正文和 finish_reason。若因长度截断且正文为空，增加输出预算后复查。记录镜像版本、权重路径、启动参数、返回状态和日志位置。
