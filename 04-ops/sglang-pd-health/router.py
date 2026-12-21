@@ -16,8 +16,9 @@ def check(router,model,plan):
     if len(ws)!=len(plan) or {w['url']:w['worker_type'] for w in ws}!=plan:
         sys.exit('worker topology mismatch')
     if any(w['is_healthy'] is not True for w in ws):
-        sys.exit('unhealthy worker')
+        sys.exit('unhealthy worker: '+str([u for u in plan if any(w['url']==u and not w['is_healthy'] for w in ws)]))
     for url in plan:
+        print('checking',plan[url],url,flush=True)
         get(url.rstrip('/')+'/health')
     if model not in [m['id'] for m in json.loads(get(router+'/v1/models'))['data']]:
         sys.exit('model mismatch')

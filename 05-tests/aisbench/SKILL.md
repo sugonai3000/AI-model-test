@@ -34,3 +34,5 @@ python3 gen_gsm8k.py --tokenizer /path/to/model --corpus /path/to/gsm8k.jsonl --
 ~~~
 
 用 check_prefix.py 核实际 token 长度与共享比例，probe_fixed_prefix.py 探测固定前缀，validate_delivery.py 核交付目录。各工具用 --help 查看参数。
+
+[官方资料](https://github.com/AISBench/benchmark)

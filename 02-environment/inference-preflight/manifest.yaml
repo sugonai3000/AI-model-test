@@ -1,9 +1,9 @@
 name: inference-preflight
 category: 02-environment
-version: 1.0.0
+version: 1.1.0
 maintainer: null
 contributors: []
-common: []
+common: [runtime.py, check_weights.py]
 validation:
   status: pending
   last_verified: null

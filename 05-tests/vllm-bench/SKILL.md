@@ -14,3 +14,5 @@ BASE_URL=http://localhost:8003 MODEL=/models/ SERVED_MODEL_NAME=qwen3-235b-9-200
 ~~~
 
 batch 对应总请求数，未单独限制并发。默认生成带时间戳的日志，可用 log_path 指定新文件。核对退出码、成功请求数、吞吐和时延，附日志路径。一次只运行一组参数，不清缓存。
+
+[官方资料](https://docs.vllm.ai/en/stable/cli/bench/serve/)

@@ -38,3 +38,5 @@ python3 run.py plan
 ~~~
 
 按本地适配器确认 DATA_KEY（默认 dataset_id）。获准后将 plan 改为 smoke，核对两题均有有效评分，再按要求执行 full。每轮生成独立目录，检查 exit.txt、run.log 和样本数。仅 MMLU-Pro 六列成绩表用 `python3 check.py 日志路径 总题数` 复核 14 个学科。
+
+[官方资料](https://evalscope.readthedocs.io/zh-cn/latest/)

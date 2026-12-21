@@ -18,13 +18,21 @@
 
 P 表示预填充实例，D 表示解码实例，TP 表示张量并行度。使用前核对现场权重与镜像。
 
+## 集群接入、预检与巡检
+
+| 环节 | 功能 |
+|---|---|
+| [01 集群接入](01-access/cluster-access/SKILL.md) | SSH、跳板机与 WebShell 落点核验 |
+| [02 环境预检](02-environment/inference-preflight/SKILL.md) | Docker / Kubernetes 状态、镜像、挂载、权重与设备 |
+| [04 服务巡检](04-ops/sglang-pd-health/SKILL.md) | Router 注册、Worker 健康、模型 ID 与异常日志定位 |
+
 ## 评测工具
 
 | 工具 | 适用任务 | 入口 |
 |---|---|---|
-| [EvalScope](05-tests/evalscope-accuracy/SKILL.md) | 单次推理性能、精度评测与复核 | [perf.sh](05-tests/evalscope-accuracy/scripts/perf.sh) · [run.py](05-tests/evalscope-accuracy/scripts/run.py) |
-| [AISBench](05-tests/aisbench/SKILL.md) | 单次压力测试、GSM8K 定长造数与校验 | [perf.sh](05-tests/aisbench/scripts/perf.sh) · [gen_gsm8k.py](05-tests/aisbench/scripts/gen_gsm8k.py) |
-| [vLLM Bench](05-tests/vllm-bench/SKILL.md) | 单次随机数据性能测试 | [run_vllm_bench.sh](05-tests/vllm-bench/scripts/run_vllm_bench.sh) |
+| [EvalScope](05-tests/evalscope-accuracy/SKILL.md) | 单次推理性能、精度评测与复核 | [perf.sh](05-tests/evalscope-accuracy/scripts/perf.sh) · [run.py](05-tests/evalscope-accuracy/scripts/run.py) · [官方资料](https://evalscope.readthedocs.io/zh-cn/latest/) |
+| [AISBench](05-tests/aisbench/SKILL.md) | 单次压力测试、GSM8K 定长造数与校验 | [perf.sh](05-tests/aisbench/scripts/perf.sh) · [gen_gsm8k.py](05-tests/aisbench/scripts/gen_gsm8k.py) · [官方资料](https://github.com/AISBench/benchmark) |
+| [vLLM Bench](05-tests/vllm-bench/SKILL.md) | 单次随机数据性能测试 | [run_vllm_bench.sh](05-tests/vllm-bench/scripts/run_vllm_bench.sh) · [官方资料](https://docs.vllm.ai/en/stable/cli/bench/serve/) |
 | [AIClusterBench](05-tests/aiclusterbench/SKILL.md) | 集群性能用例生成、复测与结果审计 | [cases.yaml](05-tests/aiclusterbench/scripts/cases.yaml) |
 
 ## 使用与协作
@@ -55,14 +63,14 @@ pending 表示当前打包版本待复测。
 
 | 分类 | Skill | 版本 | 随包验证 |
 |---|---|---|---|
-| 01-access | [cluster-access](01-access/cluster-access/SKILL.md) | 1.0.0 | pending |
-| 02-environment | [inference-preflight](02-environment/inference-preflight/SKILL.md) | 1.0.0 | pending |
+| 01-access | [cluster-access](01-access/cluster-access/SKILL.md) | 1.1.0 | pending |
+| 02-environment | [inference-preflight](02-environment/inference-preflight/SKILL.md) | 1.1.0 | pending |
 | 03-models | [deepseek-v41-deploy](03-models/deepseek-v41-deploy/SKILL.md) | 1.2.0 | pending |
 | 03-models | [glm53-deploy](03-models/glm53-deploy/SKILL.md) | 1.3.0 | pending |
 | 03-models | [kimi26-deploy](03-models/kimi26-deploy/SKILL.md) | 1.2.0 | pending |
 | 03-models | [qwen36-deploy](03-models/qwen36-deploy/SKILL.md) | 1.2.0 | pending |
 | 03-models | [step5-deploy](03-models/step5-deploy/SKILL.md) | 1.2.0 | pending |
-| 04-ops | [sglang-pd-health](04-ops/sglang-pd-health/SKILL.md) | 1.0.0 | pending |
+| 04-ops | [sglang-pd-health](04-ops/sglang-pd-health/SKILL.md) | 1.1.0 | pending |
 | 05-tests | [aiclusterbench](05-tests/aiclusterbench/SKILL.md) | 1.1.0 | pending |
 | 05-tests | [aisbench](05-tests/aisbench/SKILL.md) | 1.2.0 | pending |
 | 05-tests | [evalscope-accuracy](05-tests/evalscope-accuracy/SKILL.md) | 1.2.0 | pending |
