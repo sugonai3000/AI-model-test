@@ -5,6 +5,10 @@ description: 部署和巡检 GLM-5.3 的 Docker FP8、Kubernetes PD 和 W4A8 3P1
 
 # GLM-5.3 多机 PD 分离
 
+W4A8 优先用已有 Pod 的 3P1D 自动编排，必须通过专用验收。FP8 走 Docker PD。
+
+收到部署请求后，读取本目录的 manifest.yaml 和 `common/deployment.md`（源码仓库用 `../../common/deployment.md`），按下方方案自行完成检查、配置、启动与验收。仅在现场信息不足时集中询问。
+
 **W4A8 3P1D 见下方快速部署。** FP8 使用 GLM-5.3-Channel-FP8-w8a8-1015 · SGLang 0.5.18 · glm5.3_v1111 · [版本与配置](references/compatibility.md)
 
 以下数值来自随包脚本。先核对资源归属和已有服务，仅在获得授权后创建容器、启停进程或发送测试请求。

@@ -17,7 +17,33 @@ jobs:
       - run: python tools/package.py
       - run: git ls-files -z '*.sh' | xargs -0 -r shellcheck -S error
         continue-on-error: true
+      - run: python -m unittest discover -s 03-models/glm53-deploy/w4a8
       - uses: actions/upload-artifact@v4
         with:
           name: skill-packages
           path: dist/*.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: deepseek-v41-deploy
+          path: dist/deepseek-v41-deploy-*.zip
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: glm53-deploy
+          path: dist/glm53-deploy-*.zip
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kimi26-deploy
+          path: dist/kimi26-deploy-*.zip
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qwen36-deploy
+          path: dist/qwen36-deploy-*.zip
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: step5-deploy
+          path: dist/step5-deploy-*.zip
+          if-no-files-found: error

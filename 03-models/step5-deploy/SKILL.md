@@ -5,6 +5,10 @@ description: 使用 vLLM 部署 Step5 FP8 W8A8 四节点混部实例，切换性
 
 # Step5 四节点混部
 
+选择四节点混部，先按任务区分精度和性能模式，核实现场镜像。
+
+收到部署请求后，读取本目录的 manifest.yaml 和 `common/deployment.md`（源码仓库用 `../../common/deployment.md`），按下方方案自行完成检查、配置、启动与验收。仅在现场信息不足时集中询问。
+
 **Step5-Channel-FP8-w8a8** · vLLM，IMAGE 默认空 · [版本与配置](references/compatibility.md)
 
 以下数值来自随包脚本。先核对资源归属和已有服务，仅在获得授权后创建容器、启停进程或发送测试请求。

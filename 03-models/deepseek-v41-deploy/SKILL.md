@@ -5,6 +5,10 @@ description: 部署和巡检 DeepSeek V4.1 Flash-1017 W8A8 的 SGLang 1P1D 服�
 
 # DeepSeek V4.1 1P1D 部署
 
+选择四节点 1P1D，按已分配容器使用 Docker 或 Kubernetes，先核对已有服务。
+
+收到部署请求后，读取本目录的 manifest.yaml 和 `common/deployment.md`（源码仓库用 `../../common/deployment.md`），按下方方案自行完成检查、配置、启动与验收。仅在现场信息不足时集中询问。
+
 **DeepSeek-V4.1-Flash-1017-Channel-FP8-w8a8** · SGLang，现有容器提供 · [版本与配置](references/compatibility.md)
 
 现场已完成 Docker 1P1D 部署。以下操作以仓库随附的 Flash-1017 脚本为准。现场原始启动器与随包脚本的版本一致性尚未核实。已有服务先查状态，避免重复启动。

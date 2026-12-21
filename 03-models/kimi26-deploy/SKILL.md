@@ -5,6 +5,10 @@ description: 在八卡 DCU 主机上创建 Docker 容器并启动 Kimi K2.6 W4A1
 
 # Kimi K2.6 W4A16 单机八卡
 
+选择单机八卡 TP8，首轮编译时跟踪日志，避免重复启动。
+
+收到部署请求后，读取本目录的 manifest.yaml 和 `common/deployment.md`（源码仓库用 `../../common/deployment.md`），按下方方案自行完成检查、配置、启动与验收。仅在现场信息不足时集中询问。
+
 **Kimi-K2.6-w4a16** · SGLang 0.5.10rc0 / DTK 26.04 · [版本与配置](references/compatibility.md)
 
 以下数值来自随包脚本。先核对资源归属和已有服务，仅在获得授权后创建容器、启停进程或发送测试请求。

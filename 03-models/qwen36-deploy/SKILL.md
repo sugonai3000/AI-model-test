@@ -5,6 +5,10 @@ description: 在已有 SGLang 环境部署 Qwen3.6-35B-A3B FP8，配置可见卡
 
 # Qwen3.6-35B-A3B FP8 部署
 
+只匹配 35B-A3B FP8，使用已有 SGLang 环境，默认单卡。
+
+收到部署请求后，读取本目录的 manifest.yaml 和 `common/deployment.md`（源码仓库用 `../../common/deployment.md`），按下方方案自行完成检查、配置、启动与验收。仅在现场信息不足时集中询问。
+
 **Qwen3.6-35B-A3B-FP8** · SGLang，镜像待核 · [版本与配置](references/compatibility.md)
 
 以下数值来自随包脚本。先核对资源归属和已有服务，仅在获得授权后创建容器、启停进程或发送测试请求。

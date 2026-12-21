@@ -1,6 +1,8 @@
 # 大模型推理部署与评测
 
-从 [集群接入](01-access/cluster-access/SKILL.md) 和 [环境预检](02-environment/inference-preflight/SKILL.md) 开始，按模型选择部署方案，再进行 [服务巡检](04-ops/sglang-pd-health/SKILL.md)、[模型评测](05-tests) 和 [报告整理](06-reports/inference-report/SKILL.md)。
+在有终端权限的 AI 中打开完整仓库，或从 [构建记录](https://github.com/sugonai3000/AI-model-test/actions/workflows/quality.yml) 选择 main 的成功构建，下载对应模型的独立包并解压。独立包已包含公共工具。现场提供镜像、权重和已分配的资源。
+
+> 读取 glm53-deploy 的 SKILL.md，在已分配的 Kubernetes Pod 上部署 GLM-5.3 W4A8 3P1D。自动检查环境和配置，启动后验证推理，返回服务地址和结果。不要影响其他任务。
 
 ## [03-models](03-models) · 模型适配
 
@@ -23,9 +25,12 @@ P 表示预填充实例，D 表示解码实例，TP 表示张量并行度。GLM-
 
 ## 使用与协作
 
-按任务选择下表入口。部署前请阅读 [操作约束](AGENTS.md)，替换账号占位符，核对现场镜像、地址和资源归属。配置仍包含历史内网信息。脚本数仅统计各目录中的 Shell 和 Python 文件。
+按任务选择下表入口。部署前请阅读 [操作约束](AGENTS.md)，替换账号占位符，核对现场镜像、地址和资源归属。配置仍包含历史内网信息。
 
 [协作指南](CONTRIBUTING.md) · [变更记录](CHANGELOG.md) · [数据集](07-datasets/README.md) · [性能优化](08-optimization/README.md) · [故障案例](09-troubleshooting/README.md)
+
+<details>
+<summary>维护者本地打包</summary>
 
 使用 Python 3.12、Git 和 Bash。在仓库根目录运行以下命令，独立包生成于 dist 目录，内含操作规范与声明的公共工具。镜像、权重和运行环境由现场提供。
 
@@ -35,27 +40,29 @@ python tools/statistics.py
 python tools/package.py
 ~~~
 
+</details>
+
 <!-- inventory -->
 
 <details>
 <summary>维护清单 · 13 个 Skill · 5 个模型入口 · 0 个版本附有复测记录</summary>
 
-pending 表示当前打包版本待复测。脚本数仅统计各技能目录内的 Shell 与 Python 文件。
+pending 表示当前打包版本待复测。
 
-| 分类 | Skill | 版本 | 脚本 | 维护人 | 随包验证 |
-|---|---|---|---:|---|---|
-| 01-access | [cluster-access](01-access/cluster-access/SKILL.md) | 1.0.0 | 0 | 待认领 | pending |
-| 02-environment | [inference-preflight](02-environment/inference-preflight/SKILL.md) | 1.0.0 | 1 | 待认领 | pending |
-| 03-models | [deepseek-v41-deploy](03-models/deepseek-v41-deploy/SKILL.md) | 1.0.0 | 4 | 待认领 | pending |
-| 03-models | [glm53-deploy](03-models/glm53-deploy/SKILL.md) | 1.1.0 | 40 | 待认领 | pending |
-| 03-models | [kimi26-deploy](03-models/kimi26-deploy/SKILL.md) | 1.0.0 | 2 | 待认领 | pending |
-| 03-models | [qwen36-deploy](03-models/qwen36-deploy/SKILL.md) | 1.0.0 | 1 | 待认领 | pending |
-| 03-models | [step5-deploy](03-models/step5-deploy/SKILL.md) | 1.0.0 | 5 | 待认领 | pending |
-| 04-ops | [sglang-pd-health](04-ops/sglang-pd-health/SKILL.md) | 1.0.0 | 1 | 待认领 | pending |
-| 05-tests | [aiclusterbench](05-tests/aiclusterbench/SKILL.md) | 1.0.0 | 0 | 待认领 | pending |
-| 05-tests | [aisbench](05-tests/aisbench/SKILL.md) | 1.0.0 | 0 | 待认领 | pending |
-| 05-tests | [evalscope-accuracy](05-tests/evalscope-accuracy/SKILL.md) | 1.0.0 | 0 | 待认领 | pending |
-| 05-tests | [vllm-bench](05-tests/vllm-bench/SKILL.md) | 1.0.0 | 0 | 待认领 | pending |
-| 06-reports | [inference-report](06-reports/inference-report/SKILL.md) | 1.0.0 | 0 | 待认领 | pending |
+| 分类 | Skill | 版本 | 随包验证 |
+|---|---|---|---|
+| 01-access | [cluster-access](01-access/cluster-access/SKILL.md) | 1.0.0 | pending |
+| 02-environment | [inference-preflight](02-environment/inference-preflight/SKILL.md) | 1.0.0 | pending |
+| 03-models | [deepseek-v41-deploy](03-models/deepseek-v41-deploy/SKILL.md) | 1.1.0 | pending |
+| 03-models | [glm53-deploy](03-models/glm53-deploy/SKILL.md) | 1.2.0 | pending |
+| 03-models | [kimi26-deploy](03-models/kimi26-deploy/SKILL.md) | 1.1.0 | pending |
+| 03-models | [qwen36-deploy](03-models/qwen36-deploy/SKILL.md) | 1.1.0 | pending |
+| 03-models | [step5-deploy](03-models/step5-deploy/SKILL.md) | 1.1.0 | pending |
+| 04-ops | [sglang-pd-health](04-ops/sglang-pd-health/SKILL.md) | 1.0.0 | pending |
+| 05-tests | [aiclusterbench](05-tests/aiclusterbench/SKILL.md) | 1.0.0 | pending |
+| 05-tests | [aisbench](05-tests/aisbench/SKILL.md) | 1.0.0 | pending |
+| 05-tests | [evalscope-accuracy](05-tests/evalscope-accuracy/SKILL.md) | 1.0.0 | pending |
+| 05-tests | [vllm-bench](05-tests/vllm-bench/SKILL.md) | 1.0.0 | pending |
+| 06-reports | [inference-report](06-reports/inference-report/SKILL.md) | 1.0.0 | pending |
 
 </details>

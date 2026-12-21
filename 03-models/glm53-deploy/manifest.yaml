@@ -1,10 +1,12 @@
 name: glm53-deploy
 category: 03-models
-version: 1.1.0
+version: 1.2.0
 maintainer: null
 contributors: []
 common:
 - check_weights.py
+- runtime.py
+- deployment.md
 validation:
   status: pending
   last_verified: null
