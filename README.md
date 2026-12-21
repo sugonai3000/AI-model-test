@@ -33,15 +33,15 @@ P 表示预填充实例，D 表示解码实例，TP 表示张量并行度。使�
 
 | 模型 | 用途 | 入口 |
 |---|---|---|
-| DepthCrafter | 长序列视频深度估计 | [zy-depthcrafter](02-environment/zy-depthcrafter/SKILL.md) |
-| Video-Depth-Anything | 视频深度估计 | [zy-video-depth-anything](02-environment/zy-video-depth-anything/SKILL.md) |
-| ProPainter | 视频修复 / 物体擦除 | [zy-propainter](02-environment/zy-propainter/SKILL.md) |
-| SeedVR2 3B | 视频超分 / 修复 | [zy-seedvr2](02-environment/zy-seedvr2/SKILL.md) |
-| SAM2 | 视频分割 / 追踪 | [zy-sam2](02-environment/zy-sam2/SKILL.md) |
-| SD3 Medium | 文生图 | [zy-sd3](02-environment/zy-sd3/SKILL.md) |
-| StereoCrafter | 单目转立体视频 | [zy-stereocrafter](02-environment/zy-stereocrafter/SKILL.md) |
-| StereoPilot | 2D 转 3D 立体视频（Wan2.1 底座） | [zy-stereopilot](02-environment/zy-stereopilot/SKILL.md) |
-| M2SVid | 单目转立体视视频 SGM 修复 | [zy-m2svid](02-environment/zy-m2svid/SKILL.md) |
+| DepthCrafter | 长序列视频深度估计 | [depthcrafter](02-environment/depthcrafter/SKILL.md) |
+| Video-Depth-Anything | 视频深度估计 | [video-depth-anything](02-environment/video-depth-anything/SKILL.md) |
+| ProPainter | 视频修复 / 物体擦除 | [propainter](02-environment/propainter/SKILL.md) |
+| SeedVR2 3B | 视频超分 / 修复 | [seedvr2](02-environment/seedvr2/SKILL.md) |
+| SAM2 | 视频分割 / 追踪 | [sam2](02-environment/sam2/SKILL.md) |
+| SD3 Medium | 文生图 | [sd3](02-environment/sd3/SKILL.md) |
+| StereoCrafter | 单目转立体视频 | [stereocrafter](02-environment/stereocrafter/SKILL.md) |
+| StereoPilot | 2D 转 3D 立体视频（Wan2.1 底座） | [stereopilot](02-environment/stereopilot/SKILL.md) |
+| M2SVid | 单目转立体视视频 SGM 修复 | [m2svid](02-environment/m2svid/SKILL.md) |
 
 > 现场提供镜像、权重与已分配资源；账号与地址使用占位符，使用前请替换并核对资源归属。
 
@@ -103,16 +103,16 @@ pending 表示当前打包版本待复测。
 |---|---|---|---|
 | 01-access | [cluster-access](01-access/cluster-access/SKILL.md) | 1.2.0 | pending |
 | 01-access | [sugon-eshell-tunnel](01-access/sugon-eshell-tunnel/SKILL.md) | 1.0.0 | pending |
+| 02-environment | [depthcrafter](02-environment/depthcrafter/SKILL.md) | 1.0.0 | pending |
 | 02-environment | [inference-preflight](02-environment/inference-preflight/SKILL.md) | 1.2.0 | pending |
-| 02-environment | [zy-depthcrafter](02-environment/zy-depthcrafter/SKILL.md) | 1.0.0 | pending |
-| 02-environment | [zy-m2svid](02-environment/zy-m2svid/SKILL.md) | 1.0.0 | pending |
-| 02-environment | [zy-propainter](02-environment/zy-propainter/SKILL.md) | 1.0.0 | pending |
-| 02-environment | [zy-sam2](02-environment/zy-sam2/SKILL.md) | 1.0.0 | pending |
-| 02-environment | [zy-sd3](02-environment/zy-sd3/SKILL.md) | 1.0.0 | pending |
-| 02-environment | [zy-seedvr2](02-environment/zy-seedvr2/SKILL.md) | 1.0.0 | pending |
-| 02-environment | [zy-stereocrafter](02-environment/zy-stereocrafter/SKILL.md) | 1.0.0 | pending |
-| 02-environment | [zy-stereopilot](02-environment/zy-stereopilot/SKILL.md) | 1.0.0 | pending |
-| 02-environment | [zy-video-depth-anything](02-environment/zy-video-depth-anything/SKILL.md) | 1.0.0 | pending |
+| 02-environment | [m2svid](02-environment/m2svid/SKILL.md) | 1.0.0 | pending |
+| 02-environment | [propainter](02-environment/propainter/SKILL.md) | 1.0.0 | pending |
+| 02-environment | [sam2](02-environment/sam2/SKILL.md) | 1.0.0 | pending |
+| 02-environment | [sd3](02-environment/sd3/SKILL.md) | 1.0.0 | pending |
+| 02-environment | [seedvr2](02-environment/seedvr2/SKILL.md) | 1.0.0 | pending |
+| 02-environment | [stereocrafter](02-environment/stereocrafter/SKILL.md) | 1.0.0 | pending |
+| 02-environment | [stereopilot](02-environment/stereopilot/SKILL.md) | 1.0.0 | pending |
+| 02-environment | [video-depth-anything](02-environment/video-depth-anything/SKILL.md) | 1.0.0 | pending |
 | 03-models | [deepseek-v41-deploy](03-models/deepseek-v41-deploy/SKILL.md) | 1.3.0 | pending |
 | 03-models | [glm53-deploy](03-models/glm53-deploy/SKILL.md) | 1.4.0 | pending |
 | 03-models | [kimi26-deploy](03-models/kimi26-deploy/SKILL.md) | 1.2.0 | pending |
