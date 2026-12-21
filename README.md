@@ -8,7 +8,7 @@
 | [inference-preflight](02-environment/inference-preflight/SKILL.md) | 推理环境预检 |
 | [glm53-deploy](03-models/glm53-deploy/SKILL.md) | GLM-5.3 部署 |
 | [step5-deploy](03-models/step5-deploy/SKILL.md) | Step5 部署 |
-| [deepseek-v41-deploy](03-models/deepseek-v41-deploy/SKILL.md) | DeepSeek V4.1 Docker 1P1D 部署审查 |
+| [deepseek-v41-deploy](03-models/deepseek-v41-deploy/SKILL.md) | DeepSeek V4.1 1P1D 部署与巡检（Docker / Kubernetes） |
 | [qwen36-deploy](03-models/qwen36-deploy/SKILL.md) | Qwen3.6-35B-A3B FP8 部署 |
 | [kimi26-deploy](03-models/kimi26-deploy/SKILL.md) | Kimi K2.6 W4A16 部署 |
 | [sglang-pd-health](04-ops/sglang-pd-health/SKILL.md) | SGLang PD 巡检与排障 |

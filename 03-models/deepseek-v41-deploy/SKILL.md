@@ -1,33 +1,33 @@
 ---
 name: deepseek-v41-deploy
-description: 核对 DeepSeek V4.1 Flash W8A8 的 SGLang Docker 1P1D 部署资料、节点分配、启动顺序与验收条件。用于部署前审查和故障定位。
+description: 部署和巡检 DeepSeek V4.1 Flash-1017 W8A8 的 SGLang 1P1D 服务，支持 SSH 进入 Docker 容器或通过 Kubernetes 进入现有 Pod。
 ---
 
-## 随包脚本
+# DeepSeek V4.1 1P1D 部署
 
-先替换双下划线账号占位符，核对现场地址、权限和设备占用。未经授权不启停服务。
+现场已完成 Docker 1P1D 部署。以下操作以仓库随附的 Flash-1017 脚本为准。现场原始启动器与随包脚本的版本一致性尚未核实。已有服务先查状态，避免重复启动。
 
-附带另一套 Flash-1017 编排，进入 scripts 核对 config.env、node.conf。默认 k8s，SSH 模式另核容器。bash start.sh check 后经授权执行 bash start.sh all，再 bash start.sh status。此脚本按 P、D、Router 顺序启动，勿套用下方历史 Docker 顺序。禁止在共享环境直接执行 stop。
+## 选择运行环境
 
-## 历史说明
+进入本 Skill 的 scripts 目录。先核对 config.env 和 node.conf，确保各节点的容器或 Pod 已就绪，能访问相同的脚本、权重和 DeepEP 配置。start.sh 不负责创建容器。
 
+- Docker 部署将 LAUNCHER 改为 ssh，填写 SSH_USER 和 CONTAINER。各机容器名不同时，在 node.conf 第四列指定。核对 SSH 主机身份及 Docker 权限。
+- Kubernetes 部署保留默认 LAUNCHER=k8s，核对 NS、KUBECTL 和 Pod 映射。
+- node.conf 每组第一行为 rank 0。P、D 各两台，每台四卡，共四台十六卡。两组均为 TP8、EP8，D 另设 DP8。Router 入口位于 P 组首节点。
+- 核对 MODEL_PATH、SOCKET_IF、IB_DEVS、IB_HCA 和 IP_PREFIX。随包默认 P/D API 端口 30014、握手端口 8998、组内初始化端口 5123、Router 端口 30001。复用现有服务时按现场值填写。
 
-# DeepSeek V4.1 Docker 1P1D
+## 检查和启动
 
-此节仅记录另一套 Docker 方案，未附该方案的原始启动器，未做现场复现。
+在 scripts 目录执行 `bash start.sh status` 查看已有进程与接口，再执行 `bash start.sh check`。逐节点核查权重、卡数、IB 设备及 deepep_IntraConfig.json。出现 EXEC_FAIL、model_MISSING 或资源占用冲突时停止，报告节点和缺项。
 
-## 判断资料是否齐全
+仅对已授权的新部署执行以下步骤。
 
-先运行 inference-preflight 的只读检查。逐项记录镜像摘要、权重版本和容器内挂载、每节点卡数、通信网卡与 RDMA 设备、服务和分布式端口占用。对照实际启动器核实 TP、DP、EP 和各 rank。缺文件时列出缺项并暂停启动，禁止从节点数反推并行参数。
+1. 执行 `bash start.sh pd`。脚本先调 serve_p.sh，默认等待 30 秒让 P 占用握手端口，再调 serve_d.sh。等待时间由 P_DELAY 控制，不能据此判断服务就绪。
+2. 检查 LOG_DIR 下两组日志，确认各 rank 初始化完成，两个首节点的 API 均能响应，再执行 `bash start.sh router` 调用 router.sh。
+3. 执行 `bash start.sh status`，核对 Router 和模型端点。若使用一键入口 `./start.sh all`，先确保 start.sh 可执行。该入口提交 P、D 后立即启动 Router，仍须独立验收。
 
-## 映射角色
+## 验收与故障处理
 
-参考布局为一个 Decode 实例跨两节点，一个 Prefill 实例跨另外两节点。每组分别设置 rank 0 和 1，Router 与 P rank 0 同容器。检查组内主地址一致、跨组端口无冲突、Mooncake 传输设备可用。参考方案开启前缀缓存，复测时记录实际开关、前缀比例和预热状态。
+核对 Router 注册的 P、D 地址和 /v1/models 中的 MODEL_NAME。经授权从 Router 发起一条短请求，确认返回首 token 并正常结束。记录各节点角色、实际端口、缓存开关、日志位置和验证结果。
 
-## 按阶段验收
-
-1. 核对容器创建、启动、状态、停止及三个角色脚本。获得部署授权后按现场脚本建容器，确认设备与权重可见。
-2. 先启动 D，待两个 rank 就绪并通过健康检查，再启动 P 并同样核验。任一组超时，保留各 rank 同一时间段的日志，先检查分布式地址与通信设备。
-3. 启动 Router，按 sglang-pd-health 核对 P 和 D 的注册地址。只看到单侧时检查注册配置，暂停引流。
-4. 经授权发送一条短请求，核对首 token、持续输出和正常结束。若健康检查正常但生成停滞，记录请求时间、队列及各 rank 进度，避免直接重启丢失证据。
-5. 输出角色表、通过项、缺项与日志位置。需要回退时先摘流，再按现场停止脚本限定本部署进程，保留容器与日志。
+若只有单侧注册，先查对应首节点 API 与 Router 地址。若请求卡住，保留同一时间段各 rank 日志，核对握手端口和 RDMA 设备。共享环境禁止直接运行 start.sh stop，该分支会按进程名批量强杀 SGLang。回退前先摘流，确认归属后仅停止本次部署的进程。
