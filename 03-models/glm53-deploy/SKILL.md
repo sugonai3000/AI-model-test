@@ -66,7 +66,7 @@ bash scripts/verify_service.sh
 
 ## Kubernetes 和 W4A8
 
-- FP8 Kubernetes 先阅读 fp8/k8s/scripts/setup.sh 的节点、命名空间和工作目录配置，运行生成步骤后在生成目录执行 `bash up.sh --dry-run` 检查 Pod。确认八个 Pod 就绪后用 `bash up.sh` 开启前缀缓存，或用 `bash up.sh --nopc` 关闭。避免用 --force 覆盖现有服务。
+- FP8 Kubernetes 先阅读 fp8/k8s/scripts/setup.sh 的节点、命名空间和工作目录配置，运行生成步骤后在生成目录执行 `bash up.sh --dry-run` 检查 Pod。确认八个 Pod 就绪后用 `bash up.sh` 开启前缀缓存，或用 `bash up.sh --nopc` 关闭。已禁用 --force 和按名称批量停止。先摘流，再通过平台按作业 ID 停止。
 - W4A8 使用上方快速部署流程。
 
 ## 排障

@@ -12,9 +12,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python -m pip install -r tools/requirements.txt
+      - run: python -m pip install -r tools/requirements.txt -r 06-reports/inference-report/requirements.txt
       - run: python tools/statistics.py --check
       - run: python tools/package.py
+      - run: python tools/test_delivery.py
       - run: git ls-files -z '*.sh' | xargs -0 -r shellcheck -S error
         continue-on-error: true
       - run: python -m unittest discover -s 03-models/glm53-deploy/w4a8
@@ -66,4 +67,25 @@ jobs:
         with:
           name: vllm-bench
           path: dist/vllm-bench-*.zip
+          if-no-files-found: error
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cluster-access
+          path: dist/cluster-access-*.zip
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: inference-preflight
+          path: dist/inference-preflight-*.zip
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sglang-pd-health
+          path: dist/sglang-pd-health-*.zip
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: inference-report
+          path: dist/inference-report-*.zip
           if-no-files-found: error

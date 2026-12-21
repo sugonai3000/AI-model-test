@@ -139,11 +139,8 @@ case "$ACTION" in
       "$(curl -s -m 5 -o /dev/null -w '%{http_code}' "http://$ph:${ROUTER_PORT:-30001}/v1/models" 2>/dev/null)"
     ;;
   stop)
-    while read -r role inst ip ct; do
-      [[ "$role" == \#* || -z "${role:-}" ]] && continue
-      node_exec "$ip" "pkill -9 -f sglang || true" >/dev/null 2>&1 && echo "  stopped $ip"
-    done < "$DIR/node.conf"
-    node_exec "$(ips_of P | head -1)" "pkill -9 -f sglang_router || true" >/dev/null 2>&1 && echo "  stopped router"
+    echo "Broad stop disabled. Drain traffic and stop the verified job via its supervisor." >&2
+    exit 3
     ;;
   help|*) sed -n '2,18p' "$0"; exit 2 ;;
 esac

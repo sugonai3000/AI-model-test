@@ -27,3 +27,9 @@ python3 target.py k8s POD --context CONTEXT --namespace NS --container CONTAINER
 在目标 Linux 环境运行 `python3 common/runtime.py inspect MODEL_DIR_NAME /models`，源码版从仓库根目录运行。模型目录名只填末级名称。核对 interfaces、rdma、devices 和 listeners，检查预定网口、卡数、空闲显存及监听冲突。容器内未安装 Docker 或 kubectl 时用控制端结果补齐。空结果和采集失败不能算通过。权重检查只核文件与索引，版本需另外核对。
 
 按节点汇报镜像、挂载、卡占用、通信、端口、权重和缺项。此流程不创建容器，不做带宽压测。
+
+## 通信与读取性能
+
+- `bash measure.sh links` 列出网卡与 RDMA 链路。逐节点对照所选 HCA、端口、ACTIVE 状态。用 `ip route get "$PEER"` 核对实际出接口。
+- 仅在双方授权的空闲窗口，接收端执行 `iperf3 -s -1 -B "$LOCAL_IP" -p "$PORT"`，发送端执行 `bash measure.sh tcp "$PEER" "$PORT"`。记录两端 Gbit/s、重传和方向，交换两端复测。TCP 结果不能替代 RDMA 吞吐。
+- `bash measure.sh disk "$SHARD"` 只读文件前 256 MiB。记录实际字节数、耗时和缓存条件，短文件或热缓存结果不能代表磁盘持续性能。

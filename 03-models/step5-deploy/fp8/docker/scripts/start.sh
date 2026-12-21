@@ -107,13 +107,8 @@ case "$ACTION" in
       "$(curl -s -m 5 -o /dev/null -w '%{http_code}' "http://${IPS[0]}:$API_PORT/v1/models" 2>/dev/null)"
     ;;
   stop)
-    rank=0
-    for ip in "${IPS[@]}"; do
-      c=$(container_of "$rank")
-      on_node "$ip" docker exec "$c" bash "$DIR/stop.sh" || true
-      echo "  stopped $ip ($c)"
-      rank=$((rank+1))
-    done
+    echo "Broad stop disabled. Drain traffic and stop the verified job via its supervisor." >&2
+    exit 3
     ;;
   help|*)
     sed -n '2,10p' "$0"; exit 2

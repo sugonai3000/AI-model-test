@@ -1,0 +1,10 @@
+Host gateway
+    HostName gateway.example.org
+    User REPLACE_USER
+    StrictHostKeyChecking yes
+
+Host assigned-worker
+    HostName worker.example.org
+    User REPLACE_USER
+    ProxyJump gateway
+    StrictHostKeyChecking yes

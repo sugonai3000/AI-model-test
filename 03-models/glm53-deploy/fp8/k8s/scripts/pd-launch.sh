@@ -104,13 +104,10 @@ case "${ACTION}" in
         echo "[pd-launch] model=${MODEL} starting router"
         exec ./router.sh
         ;;
-    stop)
-        # 杀本机该模型的 p.sh/d.sh 进程（及其拉起的 sglang）
-        echo "[pd-launch] model=${MODEL} stopping"
-        pkill -f "models/${MODEL}/[pd].sh" 2>/dev/null || true
-        pkill -f "launch_server.*model-path.*/${MODEL}" 2>/dev/null || true
-        echo "[pd-launch] stopped"
-        ;;
+  stop)
+    echo "Broad stop disabled. Drain traffic and stop the verified job via its supervisor." >&2
+    exit 3
+    ;;
     status)
         echo "[pd-launch] model=${MODEL} status on $(hostname):"
         ps -ef | grep -E "models/${MODEL}/[pd]\.sh|launch_server" | grep -v grep || echo "  (无运行进程)"

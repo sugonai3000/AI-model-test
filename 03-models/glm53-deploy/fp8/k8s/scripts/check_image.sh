@@ -154,7 +154,7 @@ if command -v hy-smi >/dev/null 2>&1; then
   HN=$(hy-smi info 2>/dev/null | grep -cE "^\|?\s*[0-9]+\s" || true)
   ok "hy-smi 可用（解析到 ${HN:-0} 行卡信息，人工核一下）"
 else
-  warn "hy-smi 不可用 —— 服务能跑但 watch.sh 显存列会退化"
+  warn "hy-smi 不可用 —— 服务能跑但 无法采集显存"
 fi
 
 # ---------- 6. RDMA ----------

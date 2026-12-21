@@ -3,7 +3,7 @@
 #   bash up.sh                 前缀缓存【开】（默认）
 #   bash up.sh --nopc          前缀缓存【关】（--disable-radix-cache）
 #   bash up.sh --dry-run       只看 8 个 pod 是否 Ready，不做任何改动
-#   其它：--skip-precheck 跳过预检；--force 已在跑时先停再起
+#   其它：--skip-precheck 跳过预检
 set -o pipefail
 cd "$(dirname "$0")" || exit 1
 . ./config.env
@@ -33,9 +33,9 @@ for a in "$@"; do
         --pc)   MODE=pc ;;
         --think) THINK=1 ;;
         --skip-precheck) SKIP_PC=1 ;;
-        --force) FORCE=1 ;;
+        --force) echo "Force disabled" >&2; exit 3 ;;
         --dry-run) DRY=1 ;;
-        *) echo "未知参数: $a"; echo "用法: bash up.sh [--nopc] [--think] [--skip-precheck] [--force] [--dry-run]"; exit 2 ;;
+        *) echo "未知参数: $a"; echo "用法: bash up.sh [--nopc] [--think] [--skip-precheck] [--dry-run]"; exit 2 ;;
     esac
 done
 
@@ -73,14 +73,8 @@ for ip in $RANK0; do
     [ "$(code_of "$ip")" = "200" ] && running=$((running + 1))
 done
 if [ "$running" -gt 0 ]; then
-    if [ "$FORCE" = "1" ]; then
-        echo "检测到 $running 个实例在跑，--force 先停…"
-        bash down.sh >/dev/null 2>&1
-        sleep 10
-    else
-        echo "[STOP] 已有 $running 个实例在跑。要换模式/重启先 bash down.sh，或加 --force"
-        exit 1
-    fi
+    echo "Existing service, aborting" >&2
+    exit 1
 fi
 
 # ---------- 缓存模式：改写 p.sh / d.sh 的 RADIX_ARGS ----------
@@ -152,7 +146,7 @@ P=$(pod_of "$D0")
 [ -z "$P" ] && { echo "  [FAIL] 找不到 $D0 的 pod"; exit 1; }
 RLOG="$LOG_DIR/router_$(date +%m%d_%H%M%S).out"
 kubectl exec "$P" -n "$NS" -- bash -c \
-    "cd $WS && pkill -f '[s]glang_router|[s]glang::router' >/dev/null 2>&1; sleep 1; setsid nohup env LOGDIR=$LOG_DIR bash route.sh >$RLOG 2>&1 </dev/null &" >/dev/null 2>&1
+    "cd $WS || exit 1; pgrep -f '[s]glang_router|[s]glang::router' >/dev/null; [ \$? -eq 1 ] || exit 1; setsid nohup env LOGDIR=$LOG_DIR bash route.sh >$RLOG 2>&1 </dev/null &" >/dev/null 2>&1 || { echo "Router dispatch failed"; exit 1; }
 sleep 15
 H=$(curl -s -m 8 --noproxy '*' -o /dev/null -w '%{http_code}' "http://${ROUTER}/health")
 echo "  http://${ROUTER}/health → $H"
@@ -174,4 +168,4 @@ done
 
 echo "  日志目录：$LOG_DIR"
 say "验证"
-bash verify.sh
+bash verify.sh --no-flush

@@ -1,0 +1,4 @@
+run,model,quant,cards,dataset,input_tokens,output_tokens,cache,concurrency,total,success,correct,ttft_p90_ms,tpot_p90_ms,output_tps
+demo-perf-1,Demo,FP8,8,random,1024,512,off,4,100,99,,420,29,800
+demo-perf-2,Demo,FP8,8,random,1024,512,off,8,100,100,,670,34,1200
+demo-accuracy,Demo,FP8,8,math-sample,,,,1,10,10,8,,,

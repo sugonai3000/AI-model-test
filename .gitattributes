@@ -1,3 +1,5 @@
 *.sh text eol=lf
 *.env text eol=lf
 *.pt binary
+
+*.jsonl text eol=lf

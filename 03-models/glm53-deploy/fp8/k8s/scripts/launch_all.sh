@@ -5,7 +5,6 @@
 #
 # 用法：
 #   bash launch_all.sh                    # 启动全部节点（实例间并行下发）
-#   bash launch_all.sh --force            # 跳过「存量实例还在动」拦截，强制重启
 #   bash launch_all.sh --serial           # 串行下发（排查用；默认并行）
 #   bash launch_all.sh --only <IP,IP>     # 只重拉某个实例
 #   bash launch_all.sh --skip-precheck    # 跳过前置检查（不推荐）
@@ -43,7 +42,7 @@ while [ $# -gt 0 ]; do
   case "$1" in
     --only) ONLY="$2"; shift 2 ;;
     --skip-precheck) SKIP_CHECK=1; shift ;;
-    --force) FORCE=1; shift ;;
+    --force) echo "Force disabled" >&2; exit 3 ;;
     --serial) SERIAL=1; shift ;;
     -h|--help) awk 'NR>1 && /^DIR=/{exit} NR>1{print}' "$0"; exit 0 ;;
     *) echo "未知参数: $1"; exit 1 ;;
@@ -163,32 +162,23 @@ if [ "$FORCE" = "0" ]; then
     echo "      判据：显存占用持续上涨（权重正往显存里灌）"
     echo ""
     echo "  先看进度（两次采样直接给结论）："
-    echo "    bash $DIR/watch.sh 120"
+echo "请查看各节点日志并运行 bash $DIR/verify.sh --no-flush"
     echo ""
-    echo "  确认是卡死（CPU 时间完全不动、显存也不再涨）之后，再加 --force："
-    echo "    bash $DIR/launch_all.sh --force"
     exit 5
   fi
   echo ""
 else
-  echo "--- 0. 跳过存量检测（--force）"
   echo ""
 fi
 
 # ============================================================
-#  1. 停止残留（并行）
+#  1. 确认目标空闲
 # ============================================================
-echo "--- 1. 停止残留 sglang"
-pkill_one() {
-  local ip=$1
-  if ! r_check "$ip"; then echo "  $ip  [SKIP] 找不到$(r_label)"; return; fi
-  r_exec "$ip" "pkill -9 -f '[s]glang'; sleep 2; echo remain=\$(pgrep -f '[s]glang' | wc -l)" 2>&1 \
-    | tr -d '\r' | sed "s/^/  $ip  /"
-}
-for ip in $TARGETS; do pkill_one "$ip" > "$WORK/k_$ip" 2>&1 & done
-wait
-for ip in $TARGETS; do cat "$WORK/k_$ip" 2>/dev/null; done
-
+for ip in $TARGETS; do
+  r_check "$ip" || exit 1
+  count=$(proc_count "$ip") || exit 1
+  [[ "$count" == 0 ]] || { echo "Busy or unknown: $ip"; exit 1; }
+done
 # ============================================================
 #  2. 等待端口释放
 # ============================================================
@@ -295,8 +285,6 @@ echo "     显存持续上涨 + CPU 时间持续增长 + 进程数稳定  = 在�
 echo "     三者全不动超过 10 分钟                        = 才考虑重启，先看日志"
 echo ""
 echo "接下来："
-echo "  bash $DIR/watch.sh          # 单次采样"
-echo "  bash $DIR/watch.sh 120      # 隔 120 秒采两次，直接给结论"
-echo "  bash $DIR/verify.sh         # 加载完成后验证（以 /flush_cache 为准）"
+echo "  bash $DIR/verify.sh --no-flush   # 保留缓存"
 echo ""
 echo "启动日志：$LOG_DIR/start_<ip>.log   （引擎 stdout 就在这里）"

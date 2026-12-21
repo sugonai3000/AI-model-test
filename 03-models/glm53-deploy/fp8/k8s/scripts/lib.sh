@@ -209,8 +209,11 @@ flush_probe() {
 #   实例非 master 节点：5-6
 # 返回 1-2 且持续不动 = 卡在初始化或已阻塞
 proc_count() {
-  RTIMEOUT=20 r_exec "$1" "pgrep -f '[s]glang' | wc -l" 2>/dev/null \
-    | tr -d '\r' | grep -oE '^[0-9]+' | head -1
+  local count
+  count=$(RTIMEOUT=20 r_exec "$1" "command -v pgrep >/dev/null || exit 2; pgrep -fc '[s]glang' || test \$? = 1" 2>/dev/null) || return 1
+  count=$(printf '%s' "$count" | tr -d '\r')
+  [[ "$count" =~ ^[0-9]+$ ]] || return 1
+  echo "$count"
 }
 
 # CPU 时间采样，用于区分「加载中」与「阻塞」

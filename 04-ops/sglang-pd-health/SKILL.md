@@ -28,3 +28,16 @@ python3 first_error.py router.log prefill.log decode.log
 | 模型名不符 | 核对 served-model-name 和 Router 指向的服务 |
 
 日志工具只输出各文件首条匹配的行号和关键词。0 为未匹配，1 为有线索，2 为存在不可读文件。按时间戳复核上下文，区分首发故障和后续超时。健康检查通过仍需另行授权才做生成验证。
+
+## 监控与退出诊断
+
+在分配节点执行 `bash monitor.sh 6 > devices.log`，每 10 秒记录一次 DCU 状态。按卡比较温度、显存、利用率。对齐 UTC 时间与服务日志，采集失败标记未知。
+
+~~~bash
+ss -lnt "sport = :$PORT"
+docker inspect --format '{{.State.Status}} {{.State.ExitCode}} {{.State.OOMKilled}}' "$CONTAINER"
+docker logs --timestamps --tail 500 "$CONTAINER" > current.log 2>&1
+kubectl --context "$CTX" -n "$NS" logs "$POD" -c "$CONTAINER" --previous --timestamps --tail=500 > previous.log
+~~~
+
+根据运行环境选用。Kubernetes 未重启时去掉 --previous。137 只说明可能收到 SIGKILL，结合 OOMKilled、容器状态与事件判断。日志保留在现场，交付前隐藏请求内容和凭据。

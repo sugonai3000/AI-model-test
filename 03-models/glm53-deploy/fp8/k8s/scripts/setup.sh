@@ -211,7 +211,7 @@ D rank0   : ${D_RANK0[*]}
   bash up.sh --nopc        # 同上但关前缀缓存
   bash up.sh --think       # 同上但开思维链
   bash status.sh           # 进程/显存/端口/router 一屏
-  bash down.sh             # 停服务（pod/容器保留）
+  停止前先摘流，再由平台按任务 ID 操作
 
 首次拉 42G 镜像约 1 小时；镜像已在节点上后重起 10~20 分钟。
 EOT
