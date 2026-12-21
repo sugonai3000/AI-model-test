@@ -20,7 +20,12 @@ P 表示预填充实例，D 表示解码实例，TP 表示张量并行度。使�
 
 ## 评测工具
 
-[EvalScope 精度评测](05-tests/evalscope-accuracy/SKILL.md) · [AISBench 数据准备](05-tests/aisbench/SKILL.md) · [vLLM Bench 性能与稳定性](05-tests/vllm-bench/SKILL.md) · [AIClusterBench 集群评测](05-tests/aiclusterbench/SKILL.md)
+| 工具 | 适用任务 | 入口 |
+|---|---|---|
+| [EvalScope](05-tests/evalscope-accuracy/SKILL.md) | 精度评测、MMLU-Pro 成绩复核 | [run.py](05-tests/evalscope-accuracy/scripts/run.py) |
+| [AISBench](05-tests/aisbench/SKILL.md) | GSM8K 定长造数、共享前缀、交付校验 | [gen_gsm8k.py](05-tests/aisbench/scripts/gen_gsm8k.py) |
+| [vLLM Bench](05-tests/vllm-bench/SKILL.md) | 阶梯探测、三轮复测、稳态验证与汇总 | [xb_run.sh](05-tests/vllm-bench/scripts/xb_run.sh) |
+| [AIClusterBench](05-tests/aiclusterbench/SKILL.md) | 集群性能用例生成、复测与结果审计 | [cases.yaml](05-tests/aiclusterbench/scripts/cases.yaml) |
 
 ## 使用与协作
 
@@ -58,10 +63,10 @@ pending 表示当前打包版本待复测。
 | 03-models | [qwen36-deploy](03-models/qwen36-deploy/SKILL.md) | 1.2.0 | pending |
 | 03-models | [step5-deploy](03-models/step5-deploy/SKILL.md) | 1.2.0 | pending |
 | 04-ops | [sglang-pd-health](04-ops/sglang-pd-health/SKILL.md) | 1.0.0 | pending |
-| 05-tests | [aiclusterbench](05-tests/aiclusterbench/SKILL.md) | 1.0.0 | pending |
-| 05-tests | [aisbench](05-tests/aisbench/SKILL.md) | 1.0.0 | pending |
-| 05-tests | [evalscope-accuracy](05-tests/evalscope-accuracy/SKILL.md) | 1.0.0 | pending |
-| 05-tests | [vllm-bench](05-tests/vllm-bench/SKILL.md) | 1.0.0 | pending |
+| 05-tests | [aiclusterbench](05-tests/aiclusterbench/SKILL.md) | 1.1.0 | pending |
+| 05-tests | [aisbench](05-tests/aisbench/SKILL.md) | 1.1.0 | pending |
+| 05-tests | [evalscope-accuracy](05-tests/evalscope-accuracy/SKILL.md) | 1.1.0 | pending |
+| 05-tests | [vllm-bench](05-tests/vllm-bench/SKILL.md) | 1.1.0 | pending |
 | 06-reports | [inference-report](06-reports/inference-report/SKILL.md) | 1.0.0 | pending |
 
 </details>

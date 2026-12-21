@@ -1,0 +1,84 @@
+target:
+  api_url: http://127.0.0.1:8000/v1
+  model: MODEL_NAME
+  tokenizer_path: /path/to/tokenizer
+  inferencex_path: /path/to/inferencex
+  infer_backend: openai-chat
+  infer_endpoint: /chat/completions
+  skip_api_check: false
+  api_key: ''
+  metrics_url: http://127.0.0.1:8000/metrics
+run:
+  output_root: ./outputs
+  concurrency:
+  - 1
+  - 2
+  - 4
+  - 8
+  - 16
+  - 32
+  num_prompts_per_conc: 10
+  metric_percentiles:
+  - 90
+  - 99
+  server_metrics: false
+  metrics_interval_sec: 2.0
+  save_raw_perf_details: true
+  max_consecutive_failures: 3
+  timeout: 0
+cases:
+- id: TC-6.2-01
+  title: 定长 1K / OSL 1K
+  perf_mode: standard
+  isl:
+  - 1024
+  osl: 1024
+  prefix: 0
+  warmups: 8
+  ttft_p90_ms: 5000
+  tpot_p90_ms: 30
+- id: TC-6.2-02
+  title: 定长 8K / OSL 1K
+  perf_mode: standard
+  isl:
+  - 8192
+  osl: 1024
+  prefix: 0
+  warmups: 8
+  ttft_p90_ms: 5000
+  tpot_p90_ms: 30
+  concurrency:
+  - 1
+  - 2
+  - 4
+  - 8
+  - 16
+- id: TC-6.2-03
+  title: 定长 64K / OSL 1K
+  perf_mode: standard
+  isl:
+  - 65536
+  osl: 1024
+  prefix: 0
+  warmups: 8
+  ttft_p90_ms: 15000
+  tpot_p90_ms: 30
+  concurrency:
+  - 1
+  - 2
+  - 4
+  - 8
+- id: TC-6.2-04
+  title: 定长 128K / OSL 1K
+  perf_mode: standard
+  isl:
+  - 131072
+  osl: 1024
+  prefix: 0
+  warmups: 8
+  ttft_p90_ms: 15000
+  tpot_p90_ms: 30
+  concurrency:
+  - 1
+  - 2
+  - 4
