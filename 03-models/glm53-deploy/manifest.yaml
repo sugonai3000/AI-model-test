@@ -1,6 +1,6 @@
 name: glm53-deploy
 category: 03-models
-version: 1.2.0
+version: 1.3.0
 maintainer: null
 contributors: []
 common:
@@ -15,5 +15,5 @@ validation:
 model: GLM-5.3
 weights: GLM-5.3-Channel-FP8-w8a8-1015
 image: SGLang 0.5.18 · glm5.3_v1111
-topology: Docker FP8 PD / Kubernetes W4A8 3P1D
+topology: Docker FP8 3P1D / Kubernetes FP8 2P1D / Kubernetes W4A8 3P1D
 w4a8_weights: GLM-5.3-Channel-INT4-w4a8

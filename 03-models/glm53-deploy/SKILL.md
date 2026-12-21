@@ -5,7 +5,7 @@ description: 部署和巡检 GLM-5.3 的 Docker FP8、Kubernetes PD 和 W4A8 3P1
 
 # GLM-5.3 多机 PD 分离
 
-W4A8 优先用已有 Pod 的 3P1D 自动编排，必须通过专用验收。FP8 走 Docker PD。
+W4A8 优先用已有 Pod 的 3P1D 自动编排，必须通过专用验收。FP8 按运行环境选择 Docker 3P1D 或 Kubernetes 2P1D 示例。
 
 收到部署请求后，读取本目录的 manifest.yaml 和 `common/deployment.md`（源码仓库用 `../../common/deployment.md`），按下方方案自行完成检查、配置、启动与验收。仅在现场信息不足时集中询问。
 
@@ -35,8 +35,8 @@ python3 deploy.py preflight
 
 | 目录 | 适用场景 | 入口 |
 |---|---|---|
-| [fp8](fp8/scripts/start_all.sh) | Docker 多机 FP8，按节点表组织 P 和 D | 准备配置后创建容器并启动 |
-| [pd](pd/scripts/setup.sh) | Kubernetes 2P1D 示例 | 先生成工作目录，再在其中运行 up.sh |
+| [fp8/docker](fp8/docker/scripts/start_all.sh) | Docker 多机 FP8，按节点表组织 P 和 D | 准备配置后创建容器并启动 |
+| [fp8/k8s](fp8/k8s/scripts/setup.sh) | Kubernetes FP8 2P1D 示例 | 先生成工作目录，再在其中运行 up.sh |
 | [w4a8](w4a8/README.md) | Kubernetes W4A8 3P1D | configure.py 和 deploy.py |
 
 P 负责处理输入，D 负责逐步生成输出。先按权重和可用节点选方案。需要比较拓扑时固定输入输出长度、缓存命中率和并发，同时记录首 token 延迟、单卡吞吐及总吞吐。
@@ -46,15 +46,15 @@ P 负责处理输入，D 负责逐步生成输出。先按权重和可用节点�
 从本 Skill 根目录执行。所有节点需能通过 SSH 访问，工作目录按同一路径挂入容器。已有配置先备份，以下命令不会覆盖现有文件。
 
 ~~~bash
-cd fp8
+cd fp8/docker
 cp -n assets/cluster.env.example cluster.env
 cp -n assets/nodes.example.tsv nodes.tsv
 ~~~
 
-1. 编辑 [集群配置](fp8/assets/cluster.env.example) 的副本。替换账号占位符，核对 IMAGE、IMAGE_TAR、CONTAINER、MODEL_PATH 和 MODEL_MOUNT_SOURCE。逐机确认权重分片、镜像、MPI 库及 NUMA 映射。
-2. 按 [节点表](fp8/assets/nodes.example.tsv) 保留制表符，依次填写主机、角色、实例号、RDMA 地址和 HTTP 地址。同一实例内核对节点顺序。示例 P 为 TP8、EP8、CP8，D 为 TP16、DP16、EP16。按每机四卡计算，每个 P 占两台，每个 D 占四台。
+1. 编辑 [集群配置](fp8/docker/assets/cluster.env.example) 的副本。替换账号占位符，核对 IMAGE、IMAGE_TAR、CONTAINER、MODEL_PATH 和 MODEL_MOUNT_SOURCE。逐机确认权重分片、镜像、MPI 库及 NUMA 映射。
+2. 按 [节点表](fp8/docker/assets/nodes.example.tsv) 保留制表符，依次填写主机、角色、实例号、RDMA 地址和 HTTP 地址。同一实例内核对节点顺序。示例 P 为 TP8、EP8、CP8，D 为 TP16、DP16、EP16。按每机四卡计算，每个 P 占两台，每个 D 占四台。
 3. 核对 NCCL_SOCKET_IFNAME、NCCL_IB_DEVICES、NCCL_IB_HCA。检查后端 8000、握手 8998、组内初始化 5123 和 Router 30000 端口是否冲突。以上均为模板值。
-4. 在 fp8 目录按阶段执行。每一步核对日志和返回值，失败即停。
+4. 在 fp8/docker 目录按阶段执行。每一步核对日志和返回值，失败即停。
 
 ~~~bash
 bash scripts/create_containers.sh
@@ -62,11 +62,11 @@ bash scripts/start_all.sh
 bash scripts/verify_service.sh
 ~~~
 
-启动器等待后端，随后创建 Router。即使打印了入口地址，也要核对 Router 的 /health、各组注册数量及一次真实生成。需要工具调用时再运行 [工具调用检查](fp8/scripts/verify_tool_call.sh)。长上下文压测单独授权。
+启动器等待后端，随后创建 Router。即使打印了入口地址，也要核对 Router 的 /health、各组注册数量及一次真实生成。需要工具调用时再运行 [工具调用检查](fp8/docker/scripts/verify_tool_call.sh)。长上下文压测单独授权。
 
 ## Kubernetes 和 W4A8
 
-- Kubernetes 先阅读 setup.sh 的节点、命名空间和工作目录配置，运行生成步骤后在生成目录执行 `bash up.sh --dry-run` 检查 Pod。确认八个 Pod 就绪后用 `bash up.sh` 开启前缀缓存，或用 `bash up.sh --nopc` 关闭。避免用 --force 覆盖现有服务。
+- FP8 Kubernetes 先阅读 fp8/k8s/scripts/setup.sh 的节点、命名空间和工作目录配置，运行生成步骤后在生成目录执行 `bash up.sh --dry-run` 检查 Pod。确认八个 Pod 就绪后用 `bash up.sh` 开启前缀缓存，或用 `bash up.sh --nopc` 关闭。避免用 --force 覆盖现有服务。
 - W4A8 使用上方快速部署流程。
 
 ## 排障

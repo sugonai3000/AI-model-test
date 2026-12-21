@@ -11,13 +11,14 @@
 | 模型 | 权重与量化 | 推理框架 | 运行环境与部署方式 |
 |---|---|---|---|
 | [DeepSeek V4.1 Flash-1017](03-models/deepseek-v41-deploy/SKILL.md) | [FP8 W8A8](03-models/deepseek-v41-deploy/references/compatibility.md) | SGLang | Docker / Kubernetes · 1P1D，4 节点 16 卡 |
-| [GLM-5.3](03-models/glm53-deploy/SKILL.md) | [FP8 W8A8](03-models/glm53-deploy/references/compatibility.md) | SGLang | Docker · [3P1D 示例](03-models/glm53-deploy/fp8/assets/nodes.example.tsv)，10 节点 40 卡 |
+| [GLM-5.3](03-models/glm53-deploy/SKILL.md) | [FP8 W8A8](03-models/glm53-deploy/references/compatibility.md) | SGLang | Docker · [3P1D 示例](03-models/glm53-deploy/fp8/docker/assets/nodes.example.tsv)，10 节点 40 卡 |
+| [GLM-5.3](03-models/glm53-deploy/SKILL.md) | [FP8 W8A8](03-models/glm53-deploy/references/compatibility.md) | SGLang | Kubernetes · [2P1D 示例](03-models/glm53-deploy/fp8/k8s/scripts/setup.sh)，8 节点 32 卡 |
 | [GLM-5.3](03-models/glm53-deploy/SKILL.md) | [W4A8](03-models/glm53-deploy/references/compatibility.md) | SGLang | 3P1D · [自动编排与验收](03-models/glm53-deploy/w4a8/README.md)，已有 11 个 Pod |
 | [Kimi K2.6](03-models/kimi26-deploy/SKILL.md) | [W4A16](03-models/kimi26-deploy/references/compatibility.md) | SGLang | Docker · 单机 8 卡，TP8 |
 | [Qwen3.6-35B-A3B](03-models/qwen36-deploy/SKILL.md) | [FP8](03-models/qwen36-deploy/references/compatibility.md) | SGLang | 已有推理环境 · 默认单卡，可调整 TP |
 | [Step5](03-models/step5-deploy/SKILL.md) | [FP8 W8A8](03-models/step5-deploy/references/compatibility.md) | vLLM | Docker · 4 节点 16 卡混部，TP4 / DP4 / EP16 |
 
-P 表示预填充实例，D 表示解码实例，TP 表示张量并行度。GLM-5.3 另提供 [Kubernetes 2P1D 示例](03-models/glm53-deploy/pd/scripts/up.sh)，使用前核对现场权重与镜像。
+P 表示预填充实例，D 表示解码实例，TP 表示张量并行度。使用前核对现场权重与镜像。
 
 ## 评测工具
 
@@ -54,7 +55,7 @@ pending 表示当前打包版本待复测。
 | 01-access | [cluster-access](01-access/cluster-access/SKILL.md) | 1.0.0 | pending |
 | 02-environment | [inference-preflight](02-environment/inference-preflight/SKILL.md) | 1.0.0 | pending |
 | 03-models | [deepseek-v41-deploy](03-models/deepseek-v41-deploy/SKILL.md) | 1.1.0 | pending |
-| 03-models | [glm53-deploy](03-models/glm53-deploy/SKILL.md) | 1.2.0 | pending |
+| 03-models | [glm53-deploy](03-models/glm53-deploy/SKILL.md) | 1.3.0 | pending |
 | 03-models | [kimi26-deploy](03-models/kimi26-deploy/SKILL.md) | 1.1.0 | pending |
 | 03-models | [qwen36-deploy](03-models/qwen36-deploy/SKILL.md) | 1.1.0 | pending |
 | 03-models | [step5-deploy](03-models/step5-deploy/SKILL.md) | 1.1.0 | pending |
