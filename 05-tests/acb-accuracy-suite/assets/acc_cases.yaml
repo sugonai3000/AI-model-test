@@ -1,0 +1,88 @@
+# ══════════════════════════════════════════════════════════════════════════
+# ACB 精度测试 · 用例定义（GSM8K / MMLU-Pro / DeepSWE）
+#
+# 这是全流程唯一的参数来源：gen_config.py 读它生成 acb 配置，run_acc.sh 读它下发。
+# 默认值 = 2026-11 在本集群实测跑通并出报告的取值。改任何参数前先读
+# references/pitfalls.md —— 三个数据集的坑各不相同，尤其 max_tokens 和 thinking。
+# ══════════════════════════════════════════════════════════════════════════
+
+target:
+  # 服务入口必须是 router（PD 分离时不是某个引擎 pod 的 IP）。
+  # 2026-11 现网：http://1.2.3.4:9922/v1，模型 id glm5.3-fp8，无鉴权。
+  api_url: "http://1.2.3.4:9922/v1"
+  model: "glm5.3-fp8"
+  api_key: "EMPTY"
+
+run:
+  # ACB 精度输出的根目录（每个用例一个子目录）
+  output_root: "./outputs/acc"
+  # Benchmark Pack 根目录：每个 pack = <dataset>/pack.json + <dataset>/data/datasets/<org_name-hash>/
+  # 集群无外网时**必须**离线 pack，不能指望 evalscope 临场去 HF 拉
+  dataset_path: "/public/home/USER/1030/acc-packs"
+  # DeepSWE 走容器，需要这几个
+  docker:
+    image: "deepswe-runner:0.1"
+    model_host: "1.2.3.4"
+    port: 9922
+    egress_proxy: "http://1.2.3.4:3128"
+    dockercfg: "./dockercfg"
+
+cases:
+  # ── 数学推理 ────────────────────────────────────────────────────────────
+  - id: ACC-01
+    title: "数学推理 / GSM8K 全量 1319"
+    dataset: gsm8k
+    backend: evalscope
+    samples: 1319
+    params:
+      max_tokens: 16384
+      temperature: 0.0
+      seed: 42
+      eval_batch_size: 16
+      request_timeout: 600
+      judge_strategy: rule
+    # 绝对不能加 enable_thinking / reasoning_effort：实测 47 条后 32 并发全卡死
+    note: "greedy；禁 thinking"
+
+  # ── 多学科知识理解 ──────────────────────────────────────────────────────
+  - id: ACC-02
+    title: "多学科知识理解 / MMLU-Pro 全量 12032"
+    dataset: mmlu_pro
+    backend: evalscope
+    samples: 12032
+    params:
+      max_tokens: 128000
+      temperature: 1.0
+      seed: 42
+      eval_batch_size: 32
+      request_timeout: 1800
+      judge_strategy: rule
+      generation_config:
+        top_p: 0.95
+        n: 1
+        timeout: 1800
+        stream: true
+        do_sample: true
+        extra_body:
+          chat_template_kwargs:
+            enable_thinking: true
+            reasoning_effort: "max"
+    note: "必须 128K + 推荐采样 + 流式；greedy 会陷入循环，16K 会截断 14% 直接判错"
+
+  # ── 代码生成（agentic）──────────────────────────────────────────────────
+  - id: ACC-03
+    title: "代码生成 / DeepSWE 113 题"
+    dataset: deep_swe_agentic
+    backend: deepswe
+    samples: 113
+    params:
+      task_concurrency: 4
+      task_timeout_seconds: 10800
+      timeout: 691200
+      agent: mini-swe-agent
+      offline_agent: true
+      offline_agent_asset_image: "aiclusterbench/deepswe-agent-assets:py312-bookworm-mswea2"
+      pier_args: []
+    # 题目目录必须指向真实目录；补跑时换成只含待补题目的子目录
+    deep_swe_path: "/public/home/USER/1030/deepswe/src/tasks"
+    note: "c=4：单题约 40 min、113 题约 19 h；基线 79/113 是 c=2 跑的，对比时留意并发差异；判分只认 verifier/reward.json"

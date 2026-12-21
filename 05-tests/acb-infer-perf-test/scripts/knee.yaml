@@ -1,0 +1,75 @@
+# ══════════════════════════════════════════════════════════════════════════
+# 6.2 补充测试 —— 拐点细化（knee）
+#
+# 目的：official3 只跑了 2^n 阶梯，方案要求「MAX 处按 10 为单位细化」。
+# 本文件在「最大达标档」与「首个不达标档」之间按 1/4 步长取 3 点，
+# 把 SLO 拐点从「区间」收敛成「点」，同时复核 TC-6.2-04 在 c=8 的
+# 成功率（official3 出现 98.75%，方案要求 100%）。
+#
+# 隔离：output_root 单独指向 outputs/knee，不覆盖 official3 的产物
+# （summarize 每用例只读「最新一份」results_*.json）。
+# ══════════════════════════════════════════════════════════════════════════
+
+target:
+  api_url: "http://<VIP>:<port>/v1"
+  model: "<served-model-name>"
+  tokenizer_path: "/public/home/<user>/tokenizer"
+  inferencex_path: "/public/home/<user>/inferencex/inferencex-e2e/infx/bench_serving/_acb_bench_serving.py"
+  infer_backend: "openai-chat"
+  infer_endpoint: "/chat/completions"
+  skip_api_check: false
+  api_key: "EMPTY"
+  metrics_url: "http://<engine-ip>:<port>/metrics"
+
+run:
+  output_root: "./outputs/knee"
+  concurrency: [1]
+  num_prompts_per_conc: 10
+  metric_percentiles: [90, 99]
+  server_metrics: true
+  metrics_interval_sec: 2.0
+  save_raw_perf_details: true
+  max_consecutive_failures: 3
+  timeout: 0
+
+cases:
+
+  - id: TC-6.2-01
+    title: "定长 1K / OSL 1K —— 拐点细化"
+    perf_mode: standard
+    isl: [1024]
+    osl: 1024
+    prefix: 0
+    ttft_p90_ms: 5000
+    tpot_p90_ms: 30
+    concurrency: [20, 24, 28]            # 16 通过 / 32 破（TPOT）
+
+  - id: TC-6.2-02
+    title: "定长 8K / OSL 1K —— 拐点细化"
+    perf_mode: standard
+    isl: [8192]
+    osl: 1024
+    prefix: 0
+    ttft_p90_ms: 5000
+    tpot_p90_ms: 30
+    concurrency: [20, 24, 28]            # 16 通过 / 32 破（TPOT）
+
+  - id: TC-6.2-03
+    title: "定长 64K / OSL 1K —— 拐点细化"
+    perf_mode: standard
+    isl: [65536]
+    osl: 1024
+    prefix: 0
+    ttft_p90_ms: 15000
+    tpot_p90_ms: 30
+    concurrency: [5, 6, 7]               # 4 通过 / 8 破（TTFT）
+
+  - id: TC-6.2-04
+    title: "定长 128K / OSL 1K —— 拐点细化 + 成功率复核"
+    perf_mode: standard
+    isl: [131072]
+    osl: 1024
+    prefix: 0
+    ttft_p90_ms: 15000
+    tpot_p90_ms: 30
+    concurrency: [5, 6, 7, 8]            # 4 通过 / 8 破；8 再跑一次复核 98.75%

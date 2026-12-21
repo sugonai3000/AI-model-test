@@ -1,0 +1,50 @@
+# ══════════════════════════════════════════════════════════════════════════
+# 冒烟用例 —— 只验证链路通不通，不产出正式结论
+#
+# 目的：在跑正式矩阵之前，用最小代价确认这 5 个环节都对
+#   1. acb 能起来、yaml 配置能被接受
+#   2. benchmark_serving.py 能连上服务、能发出请求
+#   3. 结果 JSON 能落地（路径与字段名符合预期）
+#   4. 打屏日志能完整保存
+#   5. summarize.py 能正确解析并出报告
+#
+# 跑法：bash run_perf.sh --cases smoke.yaml --tag smoke
+# 成本：2 档 × (10~20) 请求，1K 输入 / 128 输出，通常 1~2 分钟
+# ══════════════════════════════════════════════════════════════════════════
+
+target:
+  api_url: "http://<VIP>:<port>/v1"
+  model: "<served-model-name>"
+  # tokenizer 取自推理容器内的模型目录，
+  # 已复制到共享盘（测试容器里没有模型目录，且必须带 config.json，
+  # 否则 transformers 5.x 会把绝对路径当 HF repo id 解析而报错）
+  tokenizer_path: "/public/home/<user>/tokenizer"
+  inferencex_path: "/public/home/<user>/inferencex/inferencex-e2e/infx/bench_serving/_acb_bench_serving.py"
+  infer_backend: "openai-chat"
+  infer_endpoint: "/chat/completions"
+  skip_api_check: false
+  api_key: "EMPTY"
+  # 见 cases.yaml 同名项：ACB 默认推导的 :9922/metrics 恒 404，必须显式指引擎
+  metrics_url: "http://<engine-ip>:<port>/metrics"
+
+run:
+  output_root: "./outputs/smoke"        # 与正式产物分开，不会污染正式报告
+  concurrency: [1, 2]
+  num_prompts_per_conc: 10
+  metric_percentiles: [90, 99]
+  server_metrics: true
+  metrics_interval_sec: 2.0
+  save_raw_perf_details: true
+  max_consecutive_failures: 1
+  timeout: 0
+
+cases:
+  - id: SMOKE-01
+    title: "冒烟 1K/128 c1-c2"
+    perf_mode: standard
+    isl: [1024]
+    osl: 128                             # 输出短，跑得快
+    prefix: 0
+    concurrency: [1, 2]
+    ttft_p90_ms: 5000
+    tpot_p90_ms: 30

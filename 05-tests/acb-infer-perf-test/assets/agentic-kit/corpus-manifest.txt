@@ -1,0 +1,22 @@
+f       1881 /public/home/USER/1030/agentic-hf-cache/hub/datasets--semianalysisai--cc-traces-weka-062126-256k/trees/8fecd2fc56694469f758f0afbbb6335ad3043740.json
+f     200736 /public/home/USER/1030/agentic-hf-cache/hub/datasets--semianalysisai--cc-traces-weka-062126-256k/blobs/90d299f166f8ff0de2b4c850ef59e0d0ae4d9a8404e95058d8665c77d618e432
+f     202710 /public/home/USER/1030/agentic-hf-cache/hub/datasets--semianalysisai--cc-traces-weka-062126-256k/blobs/1caefff8488707daa08d9babb0d0b4e09f99fd59102a0fdd49c5fd7235d30a3a
+f     209505 /public/home/USER/1030/agentic-hf-cache/hub/datasets--semianalysisai--cc-traces-weka-062126-256k/blobs/13150d2acd41e928c5254058fc81219744f57abce10fbf55602f0fbf6d55ca59
+f     210925 /public/home/USER/1030/agentic-hf-cache/hub/datasets--semianalysisai--cc-traces-weka-062126-256k/blobs/886e3c0e8cc45d5352bb8f4584ba54aac76012511082dee7bf568e8df57f39e3
+f        237 /public/home/USER/1030/agentic-hf-cache/hub/datasets--semianalysisai--cc-traces-weka-062126-256k/blobs/d21d3db33b5ca3b4a2d88b82b640d9cee8f8b098
+f       2553 /public/home/USER/1030/agentic-hf-cache/hub/datasets--semianalysisai--cc-traces-weka-062126-256k/blobs/a545d70d645793bd59e0135acecf83d12f885286
+f       3203 /public/home/USER/1030/agentic-hf-cache/hub/datasets--semianalysisai--cc-traces-weka-062126-256k/blobs/857e481721f44c5654b3900835756274d48fb258
+f         40 /public/home/USER/1030/agentic-hf-cache/hub/datasets--semianalysisai--cc-traces-weka-062126-256k/refs/main
+f  501408400 /public/home/USER/1030/agentic-hf-cache/datasets/semianalysisai___cc-traces-weka-062126-256k/default/0.0.0/9748df0dc8e56584/cc-traces-weka-062126-256k-train-00000-of-00002.arrow
+f  568864747 /public/home/USER/1030/agentic-hf-cache/hub/datasets--semianalysisai--cc-traces-weka-062126-256k/blobs/e39cd2ff3eba21d4a3664be51da743ac3d2149a1933898cafc7bfeac8147eeef
+f   67021400 /public/home/USER/1030/agentic-hf-cache/datasets/semianalysisai___cc-traces-weka-062126-256k/default/0.0.0/9748df0dc8e56584/cc-traces-weka-062126-256k-train-00001-of-00002.arrow
+f        943 /public/home/USER/1030/agentic-hf-cache/datasets/semianalysisai___cc-traces-weka-062126-256k/default/0.0.0/9748df0dc8e56584/dataset_info.json
+l         52 /public/home/USER/1030/agentic-hf-cache/hub/datasets--semianalysisai--cc-traces-weka-062126-256k/snapshots/8fecd2fc56694469f758f0afbbb6335ad3043740/.gitattributes
+l         52 /public/home/USER/1030/agentic-hf-cache/hub/datasets--semianalysisai--cc-traces-weka-062126-256k/snapshots/8fecd2fc56694469f758f0afbbb6335ad3043740/README.md
+l         52 /public/home/USER/1030/agentic-hf-cache/hub/datasets--semianalysisai--cc-traces-weka-062126-256k/snapshots/8fecd2fc56694469f758f0afbbb6335ad3043740/stats.txt
+l         76 /public/home/USER/1030/agentic-hf-cache/hub/datasets--semianalysisai--cc-traces-weka-062126-256k/snapshots/8fecd2fc56694469f758f0afbbb6335ad3043740/traces.jsonl
+l         79 /public/home/USER/1030/agentic-hf-cache/hub/datasets--semianalysisai--cc-traces-weka-062126-256k/snapshots/8fecd2fc56694469f758f0afbbb6335ad3043740/plots/distributions_linear.png
+l         79 /public/home/USER/1030/agentic-hf-cache/hub/datasets--semianalysisai--cc-traces-weka-062126-256k/snapshots/8fecd2fc56694469f758f0afbbb6335ad3043740/plots/distributions_log.png
+l         79 /public/home/USER/1030/agentic-hf-cache/hub/datasets--semianalysisai--cc-traces-weka-062126-256k/snapshots/8fecd2fc56694469f758f0afbbb6335ad3043740/plots/subagent_distributions_linear.png
+l         79 /public/home/USER/1030/agentic-hf-cache/hub/datasets--semianalysisai--cc-traces-weka-062126-256k/snapshots/8fecd2fc56694469f758f0afbbb6335ad3043740/plots/subagent_distributions_log.png
+1.1G	/public/home/USER/1030/agentic-hf-cache

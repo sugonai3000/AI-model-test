@@ -1,0 +1,36 @@
+# DeepSWE 单次全量 · ACB 配置模板
+# 占位符由 scripts/setup_project.sh 替换：__ROOT__ __NTASKS__ __TASKS_DIR__ __API_HOST__ __API_PORT__
+#
+# task_concurrency 的选择（实测结论，别乱调）：
+#   2  = 最保守，资源竞争最小，串题风险最低。113 题约 36 小时，单题约 40 分钟。
+#   4  = 快约 1.6 倍，但同一轮内推理服务压力翻倍，结果与 c=2 不再严格可比。
+#        补跑必须与主轮同并发，否则失去复现性。
+output_dir: __ROOT__/runs/ds__NTASKS___c2
+docker:
+  skip: true
+ansible:
+  enable: false
+monitor:
+  enable: false
+aiclusterbench:
+  vendor: nvidia
+  backend: deepswe
+  inference:
+    api_url: http://local-vllm:__API_PORT__/v1
+    api_key: EMPTY
+    model: glm5.3-fp8
+    save_raw_acc_details: true
+  benchmarks:
+    - name: inference_acc
+      backend: deepswe
+      test_dimension: accuracy
+      dataset: deep_swe_agentic
+      sample_seed: 0
+      task_concurrency: 2
+      deep_swe_path: __TASKS_DIR__
+      agent: mini-swe-agent
+      offline_agent: true
+      offline_agent_asset_image: aiclusterbench/deepswe-agent-assets:py312-bookworm-mswea2
+      task_timeout_seconds: 10800
+      timeout: 691200
+      pier_args: []
