@@ -10,7 +10,7 @@
 |---|---|---|---|
 | [DeepSeek V4.1 Flash-1017](03-models/deepseek-v41-deploy/SKILL.md) | [FP8 W8A8](03-models/deepseek-v41-deploy/references/compatibility.md) | SGLang | Docker / Kubernetes · 1P1D，4 节点 16 卡 |
 | [GLM-5.3](03-models/glm53-deploy/SKILL.md) | [FP8 W8A8](03-models/glm53-deploy/references/compatibility.md) | SGLang | Docker · [3P1D 示例](03-models/glm53-deploy/fp8/assets/nodes.example.tsv)，10 节点 40 卡 |
-| [GLM-5.3](03-models/glm53-deploy/SKILL.md) | [W4A8](03-models/glm53-deploy/references/compatibility.md) | SGLang | 3P1D · [角色脚本](03-models/glm53-deploy/w4a8/assets)，需现场编排 |
+| [GLM-5.3](03-models/glm53-deploy/SKILL.md) | [W4A8](03-models/glm53-deploy/references/compatibility.md) | SGLang | 3P1D · [自动编排与验收](03-models/glm53-deploy/w4a8/README.md)，已有 11 个 Pod |
 | [Kimi K2.6](03-models/kimi26-deploy/SKILL.md) | [W4A16](03-models/kimi26-deploy/references/compatibility.md) | SGLang | Docker · 单机 8 卡，TP8 |
 | [Qwen3.6-35B-A3B](03-models/qwen36-deploy/SKILL.md) | [FP8](03-models/qwen36-deploy/references/compatibility.md) | SGLang | 已有推理环境 · 默认单卡，可调整 TP |
 | [Step5](03-models/step5-deploy/SKILL.md) | [FP8 W8A8](03-models/step5-deploy/references/compatibility.md) | vLLM | Docker · 4 节点 16 卡混部，TP4 / DP4 / EP16 |
@@ -47,7 +47,7 @@ pending 表示当前打包版本待复测。脚本数仅统计各技能目录内
 | 01-access | [cluster-access](01-access/cluster-access/SKILL.md) | 1.0.0 | 0 | 待认领 | pending |
 | 02-environment | [inference-preflight](02-environment/inference-preflight/SKILL.md) | 1.0.0 | 1 | 待认领 | pending |
 | 03-models | [deepseek-v41-deploy](03-models/deepseek-v41-deploy/SKILL.md) | 1.0.0 | 4 | 待认领 | pending |
-| 03-models | [glm53-deploy](03-models/glm53-deploy/SKILL.md) | 1.0.0 | 31 | 待认领 | pending |
+| 03-models | [glm53-deploy](03-models/glm53-deploy/SKILL.md) | 1.1.0 | 40 | 待认领 | pending |
 | 03-models | [kimi26-deploy](03-models/kimi26-deploy/SKILL.md) | 1.0.0 | 2 | 待认领 | pending |
 | 03-models | [qwen36-deploy](03-models/qwen36-deploy/SKILL.md) | 1.0.0 | 1 | 待认领 | pending |
 | 03-models | [step5-deploy](03-models/step5-deploy/SKILL.md) | 1.0.0 | 5 | 待认领 | pending |

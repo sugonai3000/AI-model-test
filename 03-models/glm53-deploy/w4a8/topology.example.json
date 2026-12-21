@@ -1,0 +1,35 @@
+{
+  "context": "replace-with-current-kube-context",
+  "namespace": "replace-namespace",
+  "cluster": "glm53",
+  "task_group_prefix": "glm5.3_pd",
+  "model_path": "/public/ai_data/model/GLM-5.3-Channel-INT4-w4a8",
+  "model_config_sha256": "82c701f0010cad1e6bedc5a7f6fdbfe39fda1f058bf47be3d02ab5b79d3b75ce",
+  "pod_run_base": "/tmp/glm53-3p1d",
+  "socket_interface": "eno2",
+  "rdma_devices": ["shca_0", "shca_1", "shca_2", "shca_3", "shca_4"],
+  "ports": {"dist": 6000, "bootstrap": 18998, "prefill": 32024, "decode": 32026, "router": 30000},
+  "groups": {
+    "p0": [
+      {"pod": "replace-p0-r0", "container": "replace-worker-container", "metric_node": "", "address": ""},
+      {"pod": "replace-p0-r1", "container": "replace-worker-container", "metric_node": "", "address": ""}
+    ],
+    "p1": [
+      {"pod": "replace-p1-r0", "container": "replace-worker-container", "metric_node": "", "address": ""},
+      {"pod": "replace-p1-r1", "container": "replace-worker-container", "metric_node": "", "address": ""}
+    ],
+    "p2": [
+      {"pod": "replace-p2-r0", "container": "replace-worker-container", "metric_node": "", "address": ""},
+      {"pod": "replace-p2-r1", "container": "replace-worker-container", "metric_node": "", "address": ""}
+    ],
+    "d0": [
+      {"pod": "replace-d0-r0", "container": "replace-worker-container", "metric_node": "", "address": ""},
+      {"pod": "replace-d0-r1", "container": "replace-worker-container", "metric_node": "", "address": ""},
+      {"pod": "replace-d0-r2", "container": "replace-worker-container", "metric_node": "", "address": ""},
+      {"pod": "replace-d0-r3", "container": "replace-worker-container", "metric_node": "", "address": ""}
+    ],
+    "router": [
+      {"pod": "replace-router-r0", "container": "replace-router-container", "address": ""}
+    ]
+  }
+}

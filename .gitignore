@@ -3,3 +3,6 @@ __pycache__/
 .venv/
 *.local.env
 *.local.yaml
+
+**/w4a8/topology.json
+**/w4a8/runs/

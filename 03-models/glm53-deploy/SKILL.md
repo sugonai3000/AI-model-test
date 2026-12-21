@@ -5,9 +5,27 @@ description: 部署和巡检 GLM-5.3 的 Docker FP8、Kubernetes PD 和 W4A8 3P1
 
 # GLM-5.3 多机 PD 分离
 
-**GLM-5.3-Channel-FP8-w8a8-1015** · SGLang 0.5.18 · glm5.3_v1111 · [版本与配置](references/compatibility.md)
+**W4A8 3P1D 见下方快速部署。** FP8 使用 GLM-5.3-Channel-FP8-w8a8-1015 · SGLang 0.5.18 · glm5.3_v1111 · [版本与配置](references/compatibility.md)
 
 以下数值来自随包脚本。先核对资源归属和已有服务，仅在获得授权后创建容器、启停进程或发送测试请求。
+
+## W4A8 3P1D 快速部署
+
+收到 GLM-5.3 W4A8 任务后直接进入 w4a8 目录，阅读 [部署要求](w4a8/README.md)。不要走 FP8 或 2P1D 路径。控制端用 Python 3.10+ 标准库及已登录的 kubectl。无需下载其余 Skill。
+
+1. 先执行 `python3 deploy.py plan --offline --config topology.example.json`。从任务说明、已分配作业和 kubectl 只读信息核对 context、namespace、专用空闲 Pod 及 rank 顺序。每个 P 两个 Pod，D 四个，每 Pod 四卡，另需一个 Router Pod。缺分配信息时一次列出缺项，不能凭空闲状态占用他人资源。
+2. 若已有 topology.json，直接核对后复用。否则替换以下示例名，按 rank 从 0 开始排列。单容器自动识别，多容器传 pod:container。脚本自动固定节点和实际镜像 ID，不覆盖已有文件。对照可信镜像来源检查运行环境。
+
+~~~bash
+python3 configure.py --context CONTEXT --namespace NAMESPACE \
+  --p0 pre0-0 pre0-1 --p1 pre1-0 pre1-1 --p2 pre2-0 pre2-1 \
+  --d0 dec0 dec1 dec2 dec3 --router router0
+python3 deploy.py plan
+python3 deploy.py preflight
+~~~
+
+3. 默认权重 /public/ai_data/model/GLM-5.3-Channel-INT4-w4a8。路径变化用 --model-path，网口变化用 --interface。仅在权重版本核准后通过 --config-sha256 指定对应指纹。要求 shca_0 至 shca_4，镜像须具备历史定制依赖。编排器自动发送 launch 下脚本，无需手工拷入各 Pod。assets 是另一套优化参考，勿混用。
+4. 已获启动授权且预检通过后执行 `python3 deploy.py start --yes`，持续跟踪到结束。记录 RUN_ID。只有看到 3P1D_READY 才报告成功，输出入口、四个后端地址和验收结果。失败后保留 runs 目录，用 `python3 deploy.py logs --run RUN_ID --slot p0-r0` 等定位，不重复拉起。复核用 `python3 deploy.py verify --run RUN_ID`。不要上传现场拓扑和日志。
 
 ## 选择启动入口
 
@@ -15,7 +33,7 @@ description: 部署和巡检 GLM-5.3 的 Docker FP8、Kubernetes PD 和 W4A8 3P1
 |---|---|---|
 | [fp8](fp8/scripts/start_all.sh) | Docker 多机 FP8，按节点表组织 P 和 D | 准备配置后创建容器并启动 |
 | [pd](pd/scripts/setup.sh) | Kubernetes 2P1D 示例 | 先生成工作目录，再在其中运行 up.sh |
-| [w4a8](w4a8/assets/prefill.sh) | 已有 W4A8 3P1D 工作区 | 对照角色脚本与通信配置，使用现场编排器 |
+| [w4a8](w4a8/README.md) | Kubernetes W4A8 3P1D | configure.py 和 deploy.py |
 
 P 负责处理输入，D 负责逐步生成输出。先按权重和可用节点选方案。需要比较拓扑时固定输入输出长度、缓存命中率和并发，同时记录首 token 延迟、单卡吞吐及总吞吐。
 
@@ -45,7 +63,7 @@ bash scripts/verify_service.sh
 ## Kubernetes 和 W4A8
 
 - Kubernetes 先阅读 setup.sh 的节点、命名空间和工作目录配置，运行生成步骤后在生成目录执行 `bash up.sh --dry-run` 检查 Pod。确认八个 Pod 就绪后用 `bash up.sh` 开启前缀缓存，或用 `bash up.sh --nopc` 关闭。避免用 --force 覆盖现有服务。
-- W4A8 示例为三组双节点 P、一组四节点 D。核对 [Prefill](w4a8/assets/prefill.sh)、[Decode](w4a8/assets/decode.sh)、[Router](w4a8/assets/router.sh) 的组地址、rank 和 deepep_cfg48.json。保留脚本内通信优化开关，先单组验证，再逐组注册。随包仅有角色脚本和 [监控脚本](w4a8/scripts/w4a8_monitor.sh)，缺少完整工作区时先补齐现场配置。
+- W4A8 使用上方快速部署流程。
 
 ## 排障
 

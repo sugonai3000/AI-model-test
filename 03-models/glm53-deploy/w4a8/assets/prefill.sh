@@ -119,7 +119,7 @@ export MEGAMOE_W4A8_LDS_SWIZZLE=1
 export MEGAMOE_W4A8_LOCAL_SCATTER=1
 export K3_USE_ASM_TAIL_REDUCE=0
 export LD_LIBRARY_PATH="/opt/hyhal/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
-export LD_PRELOAD=/opt/hyhal/lib/__ACCOUNT__sa-runtime64.so.1
+export LD_PRELOAD=/opt/hyhal/lib/libhsa-runtime64.so.1
 export MEGAMOE_W4A8_HOST_SYNC_ROWS=1
 export MEGAMOE_W4A8_DEVICE_ROWS=0
 unset MEGAMOE_W4A8_NO_SCAN_SYNC
