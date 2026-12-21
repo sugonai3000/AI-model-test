@@ -1,9 +1,21 @@
 ---
 name: aisbench
-description: AISBench 造数与结果打包。适用于GSM8K造数、结果审计与打包。
+description: 使用 ais_bench 做单次定时压力测试、GSM8K 造数与结果审计。
 ---
 
-# AISBench 造数与结果打包
+# AISBench 性能测试与数据准备
+
+## [单次压力测试](scripts/perf.sh)
+
+先核对现场 ais_bench --help 是否支持 pressure 和 stable_stage。使用现场可信的 cfg_main.py 和数据集（均未随包提供）。按配置检查实际输入长度、共享前缀与上下文预算。128K 档位由配置和数据决定。确认服务地址、压测授权和时间窗口后，在 Skill 根目录执行一次。
+
+~~~bash
+HOST_IP=127.0.0.1 HOST_PORT=19923 bash scripts/perf.sh /path/to/manual_m1_128k/cfg_main.py
+~~~
+
+替换示例地址和配置路径。默认使用 GLM-5.3 FP8，服务名 glm5.3-fp8，批大小 46，预热 20 次，压力时长 2130 秒，输出上限 1024，request-rate 为 0。可用 MODEL_PATH、MODEL_NAME、BATCH_SIZE、NUM_WARMUPS、PRESSURE_TIME、MAX_OUT_LEN、REQUEST_RATE 覆盖。免鉴权使用 EMPTY。默认结果写入当前目录下带时间戳的 pressure/out_c46_*，可通过 WORK_DIR 指定新目录。核对完成数、失败数和 stable_stage 汇总后报告结果路径。
+
+## 数据准备
 
 定长与共享前缀样本用于性能测试，校验实际分词长度。交付时核对运行编号、原始记录与逐请求证据。此入口不包含通用精度执行器。
 
@@ -21,4 +33,4 @@ description: AISBench 造数与结果打包。适用于GSM8K造数、结果审�
 python3 gen_gsm8k.py --tokenizer /path/to/model --corpus /path/to/gsm8k.jsonl --input-len 1024 --number 4 --pc-ratio 0.9 --out-dir ./dataset
 ~~~
 
-用 check_prefix.py 核实际 token 长度与共享比例，probe_fixed_prefix.py 探测固定前缀，validate_delivery.py 核交付目录。各工具用 --help 查看参数。此包负责数据准备和审计，推理需现场 AISBench。
+用 check_prefix.py 核实际 token 长度与共享比例，probe_fixed_prefix.py 探测固定前缀，validate_delivery.py 核交付目录。各工具用 --help 查看参数。
