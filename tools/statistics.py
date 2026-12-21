@@ -10,7 +10,10 @@ for name,(d,m) in skills.items():
 summary=f"{len(skills)} 个 Skill · {sum('model' in m for d,m in skills.values())} 个模型入口 · {sum(m['validation']['status']=='verified' for d,m in skills.values())} 个版本附有复测记录"
 page=Path('README.md')
 old=page.read_text(encoding='utf-8-sig')
-new=old.split('<!-- inventory -->')[0]+'<!-- inventory -->\n\n'+summary+'\n\n'+'\n'.join(rows)+'\n'
+new = old.split('<!-- inventory -->')[0] + '<!-- inventory -->\n\n'
+new += '<details>\n<summary>维护清单 · ' + summary + '</summary>\n\n'
+new += 'pending 表示当前打包版本待复测。脚本数仅统计各技能目录内的 Shell 与 Python 文件。\n\n'
+new += '\n'.join(rows) + '\n\n</details>\n'
 if '--write' in sys.argv:
     page.write_bytes(new.encode())
 if '--check' in sys.argv:
