@@ -15,7 +15,9 @@ jobs:
       - run: python -m pip install -r tools/requirements.txt -r 06-reports/inference-report/requirements.txt
       - run: python tools/statistics.py --check
       - run: python tools/package.py
+      - run: python -m pip install -r 07-datasets/dataset-synthesis/requirements.txt
       - run: python tools/test_delivery.py
+      - run: python tools/test_datasets.py
       - run: git ls-files -z '*.sh' | xargs -0 -r shellcheck -S error
         continue-on-error: true
       - run: python -m unittest discover -s 03-models/glm53-deploy/w4a8
@@ -88,4 +90,14 @@ jobs:
         with:
           name: inference-report
           path: dist/inference-report-*.zip
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dataset-download
+          path: dist/dataset-download-*.zip
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dataset-synthesis
+          path: dist/dataset-synthesis-*.zip
           if-no-files-found: error

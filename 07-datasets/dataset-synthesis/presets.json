@@ -1,0 +1,9 @@
+{
+  "1k": "--tokens 1024 --prefix 0",
+  "4k": "--tokens 4096 --prefix 0",
+  "16k": "--tokens 16384 --prefix 0",
+  "32k": "--tokens 32768 --prefix 0",
+  "64k": "--tokens 65536 --prefix 0.9",
+  "128k": "--tokens 131072 --prefix 0.9",
+  "256k": "--tokens 262144 --prefix 0.9"
+}

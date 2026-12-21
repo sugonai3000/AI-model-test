@@ -1,0 +1,3 @@
+interface:
+  display_name: "魔搭数据集下载"
+  short_description: "从 ModelScope 下载精度题库或性能语料，按版本和文件筛选，核验摘要并复用本地副本。"

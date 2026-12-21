@@ -37,6 +37,8 @@ P 表示预填充实例，D 表示解码实例，TP 表示张量并行度。使�
 
 ## 数据集与报告
 
+[魔搭下载](07-datasets/dataset-download/SKILL.md) · [随机合成与 AISBench](07-datasets/dataset-synthesis/SKILL.md)
+
 [数据集登记与 JSONL 校验](07-datasets/README.md) · [报告生成](06-reports/inference-report/SKILL.md) · [输入示例](06-reports/inference-report/example.csv)
 
 在报告目录安装 requirements.txt 后执行 `python report.py example.csv demo-output`，查看示例 Excel 和 HTML。示例数字不代表实测性能。
@@ -63,7 +65,7 @@ python tools/package.py
 <!-- inventory -->
 
 <details>
-<summary>维护清单 · 13 个 Skill · 5 个模型入口 · 0 个版本附有复测记录</summary>
+<summary>维护清单 · 15 个 Skill · 5 个模型入口 · 0 个版本附有复测记录</summary>
 
 pending 表示当前打包版本待复测。
 
@@ -82,5 +84,7 @@ pending 表示当前打包版本待复测。
 | 05-tests | [evalscope-accuracy](05-tests/evalscope-accuracy/SKILL.md) | 1.2.0 | pending |
 | 05-tests | [vllm-bench](05-tests/vllm-bench/SKILL.md) | 1.2.0 | pending |
 | 06-reports | [inference-report](06-reports/inference-report/SKILL.md) | 1.1.0 | pending |
+| 07-datasets | [dataset-download](07-datasets/dataset-download/SKILL.md) | 1.0.0 | pending |
+| 07-datasets | [dataset-synthesis](07-datasets/dataset-synthesis/SKILL.md) | 1.0.0 | pending |
 
 </details>

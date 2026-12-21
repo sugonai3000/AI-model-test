@@ -1,0 +1,57 @@
+{
+  "math500": {
+    "dataset": "HuggingFaceH4/MATH-500",
+    "license": "Apache License 2.0",
+    "reference": "https://www.modelscope.cn/datasets/HuggingFaceH4/MATH-500"
+  },
+  "gsm8k": {
+    "dataset": "modelscope/gsm8k",
+    "license": "Apache License 2.0",
+    "reference": "https://www.modelscope.cn/datasets/modelscope/gsm8k"
+  },
+  "aime": {
+    "dataset": "AI-MO/aimo-validation-aime",
+    "license": "Apache License 2.0",
+    "reference": "https://www.modelscope.cn/datasets/AI-MO/aimo-validation-aime"
+  },
+  "mmlu": {
+    "dataset": "cais/mmlu",
+    "license": "Apache License 2.0",
+    "reference": "https://www.modelscope.cn/datasets/cais/mmlu"
+  },
+  "mmlu-pro": {
+    "dataset": "TIGER-Lab/MMLU-Pro",
+    "license": "mit",
+    "reference": "https://www.modelscope.cn/datasets/TIGER-Lab/MMLU-Pro"
+  },
+  "cmmlu": {
+    "dataset": "modelscope/CMMLU",
+    "license": "Apache License 2.0",
+    "reference": "https://www.modelscope.cn/datasets/modelscope/CMMLU"
+  },
+  "ceval": {
+    "dataset": "modelscope/ceval-exam",
+    "license": "cc-by-nc-sa-4.0",
+    "reference": "https://www.modelscope.cn/datasets/modelscope/ceval-exam"
+  },
+  "mbpp": {
+    "dataset": "google-research-datasets/mbpp",
+    "license": "[cc-by-4.0]",
+    "reference": "https://www.modelscope.cn/datasets/google-research-datasets/mbpp"
+  },
+  "humaneval": {
+    "dataset": "modelscope/HumanEval",
+    "license": "Apache License 2.0",
+    "reference": "https://www.modelscope.cn/datasets/modelscope/HumanEval"
+  },
+  "gpqa": {
+    "dataset": "modelscope/gpqa",
+    "license": "Apache License 2.0",
+    "reference": "https://www.modelscope.cn/datasets/modelscope/gpqa"
+  },
+  "longbench": {
+    "dataset": "ZhipuAI/LongBench",
+    "license": "Apache License 2.0",
+    "reference": "https://www.modelscope.cn/datasets/ZhipuAI/LongBench"
+  }
+}
