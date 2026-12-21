@@ -17,7 +17,7 @@ description: 使用 vLLM 部署 Step5 FP8 W8A8 四节点混部实例，切换性
 
 一个实例使用四台机器，每台四卡，TP4、DP4、EP16。Prefill 和 Decode 混部。用同一份配置启动所有 rank，避免各节点使用不同的权重、专家表或缓存策略。
 
-| 目标 | 在 scripts 目录执行的启动命令 | 结果解释 |
+| 目标 | 在 fp8/docker/scripts 目录执行的启动命令 | 结果解释 |
 |---|---|---|
 | 性能基线 | `MODE=perf PC=0 bash start.sh up` | 关闭前缀缓存，使用模拟接受率 |
 | 重复前缀性能 | `MODE=perf PC=1 bash start.sh up` | 记录前缀长度、预热和命中率 |
@@ -27,24 +27,24 @@ description: 使用 vLLM 部署 Step5 FP8 W8A8 四节点混部实例，切换性
 
 ## 准备集群
 
-1. 进入 scripts，编辑 [config.env](scripts/config.env)。按 rank 顺序核对 IPS、IP_PREFIX、IFACE 和 SSH_USER。不同节点容器名用 CONTAINERS 对齐。其他配置文件仅作参考，start.sh 读取 config.env。
+1. 进入 fp8/docker/scripts，编辑 [config.env](fp8/docker/scripts/config.env)。按 rank 顺序核对 IPS、IP_PREFIX、IFACE 和 SSH_USER。不同节点容器名用 CONTAINERS 对齐。其他配置文件仅作参考，start.sh 读取 config.env。
 2. 确认四台容器都能以相同路径访问脚本、MODEL_DIR、TOKENIZER_DIR 和 assets。核对 ep_table.json 与 expert_placement_decode.pt 的来源和适配版本。默认 API 端口 18118、RPC 端口 19292。
 3. 运行 `bash bootstrap.sh probe` 检查连通性、设备、权重和磁盘。已有容器核对 vLLM 版本及挂载。新建时先填写 IMAGE，检查 MOUNTS 和 SHM_SIZE，再执行 `DRY=1 bash bootstrap.sh init`。确认后才运行 `bash bootstrap.sh init`。
 
 ## 预检和启动
 
-在 scripts 目录执行。预演仍会连接节点并进入容器，要求容器已运行。
+在 fp8/docker/scripts 目录执行。预演仍会连接节点并进入容器，要求容器已运行。
 
 ~~~bash
 bash start.sh check
 DRY=1 MODE=perf PC=0 bash start.sh up
 ~~~
 
-核对 [serve.sh](scripts/serve.sh) 打印的四个 rank 与模式。选上表对应命令启动，再用 `bash start.sh status` 查看各节点状态。核对 LOG_ROOT 下的日志。默认 MAX_MODEL_LEN 为 140000，BATCH_TOKENS 为 32768，MAX_NUM_SEQS 为 64，三者分别约束上下文、批处理量和序列数量。
+核对 [serve.sh](fp8/docker/scripts/serve.sh) 打印的四个 rank 与模式。选上表对应命令启动，再用 `bash start.sh status` 查看各节点状态。核对 LOG_ROOT 下的日志。默认 MAX_MODEL_LEN 为 140000，BATCH_TOKENS 为 32768，MAX_NUM_SEQS 为 64，三者分别约束上下文、批处理量和序列数量。
 
 ## 排障与切换
 
-若有单个 rank 掉队，按 IPS 顺序查容器名、RPC 端口和网卡。加载专家表失败先核对容器内 ASSETS_DIR，尤其注意预演和正式启动时的工作目录。显存不足先降低并发再复测。切换模式前摘流并核对四个容器均归本实例使用，审阅 [停止逻辑](scripts/stop.sh) 后再执行 `bash start.sh stop`。
+若有单个 rank 掉队，按 IPS 顺序查容器名、RPC 端口和网卡。加载专家表失败先核对容器内 ASSETS_DIR，尤其注意预演和正式启动时的工作目录。显存不足先降低并发再复测。切换模式前摘流并核对四个容器均归本实例使用，审阅 [停止逻辑](fp8/docker/scripts/stop.sh) 后再执行 `bash start.sh stop`。
 
 ## 最小推理验收
 

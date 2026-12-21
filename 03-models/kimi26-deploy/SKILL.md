@@ -27,13 +27,13 @@ description: 在八卡 DCU 主机上创建 Docker 容器并启动 Kimi K2.6 W4A1
 
 ## 准备 Docker
 
-1. 检查八张卡的占用和设备映射。打开 [容器创建脚本](scripts/create_container.sh)，替换宿主机账号、容器用户、镜像命名空间和 /path/your_code_data/ 示例路径。确认 200g 共享内存配置、host 网络与特权模式符合环境要求。
+1. 检查八张卡的占用和设备映射。打开 [容器创建脚本](w4a16/docker/scripts/create_container.sh)，替换宿主机账号、容器用户、镜像命名空间和 /path/your_code_data/ 示例路径。确认 200g 共享内存配置、host 网络与特权模式符合环境要求。
 2. 将包含 start.sh 的宿主机目录挂到 /work/kimi2.6，确认容器内能访问 /data 下的权重。检查同名 kimi26 容器和 30000 端口，已有服务优先核验，避免重复创建。
-3. 在宿主机的 scripts 目录执行 `bash create_container.sh`，脚本会进入交互式容器。复用已有容器时直接进入其工作目录。
+3. 在宿主机的 w4a16/docker/scripts 目录执行 `bash create_container.sh`，脚本会进入交互式容器。复用已有容器时直接进入其工作目录。
 
 ## 启动与验证
 
-在容器内核对 [start.sh](scripts/start.sh) 的模型路径和分布式初始化端口 5001。脚本允许加载模型代码并监听所有接口，先确认权重来源和访问范围。
+在容器内核对 [start.sh](w4a16/docker/scripts/start.sh) 的模型路径和分布式初始化端口 5001。脚本允许加载模型代码并监听所有接口，先确认权重来源和访问范围。
 
 ~~~bash
 cd /work/kimi2.6

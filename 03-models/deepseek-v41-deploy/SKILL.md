@@ -15,7 +15,7 @@ description: 部署和巡检 DeepSeek V4.1 Flash-1017 W8A8 的 SGLang 1P1D 服�
 
 ## 选择运行环境
 
-进入本 Skill 的 scripts 目录。先核对 config.env 和 node.conf，确保各节点的容器或 Pod 已就绪，能访问相同的脚本、权重和 DeepEP 配置。start.sh 不负责创建容器。
+Docker 和 Kubernetes 共用启动器。在 config.env 中选择 Docker 用 `LAUNCHER=ssh`，Kubernetes 用 `LAUNCHER=k8s`。进入本 Skill 的 fp8/scripts 目录。先核对 config.env 和 node.conf，确保各节点的容器或 Pod 已就绪，能访问相同的脚本、权重和 DeepEP 配置。start.sh 不负责创建容器。
 
 - Docker 部署将 LAUNCHER 改为 ssh，填写 SSH_USER 和 CONTAINER。各机容器名不同时，在 node.conf 第四列指定。核对 SSH 主机身份及 Docker 权限。
 - Kubernetes 部署保留默认 LAUNCHER=k8s，核对 NS、KUBECTL 和 Pod 映射。
@@ -24,7 +24,7 @@ description: 部署和巡检 DeepSeek V4.1 Flash-1017 W8A8 的 SGLang 1P1D 服�
 
 ## 检查和启动
 
-在 scripts 目录执行 `bash start.sh status` 查看已有进程与接口，再执行 `bash start.sh check`。逐节点核查权重、卡数、IB 设备及 deepep_IntraConfig.json。出现 EXEC_FAIL、model_MISSING 或资源占用冲突时停止，报告节点和缺项。
+在 fp8/scripts 目录执行 `bash start.sh status` 查看已有进程与接口，再执行 `bash start.sh check`。逐节点核查权重、卡数、IB 设备及 deepep_IntraConfig.json。出现 EXEC_FAIL、model_MISSING 或资源占用冲突时停止，报告节点和缺项。
 
 仅对已授权的新部署执行以下步骤。
 

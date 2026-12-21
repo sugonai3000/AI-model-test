@@ -15,7 +15,7 @@ description: 在已有 SGLang 环境部署 Qwen3.6-35B-A3B FP8，配置可见卡
 
 ## 适用范围
 
-[run_server.sh](scripts/run_server.sh) 在现有容器或推理环境中直接启动 SGLang。确认权重为 35B-A3B FP8，检查分片索引、分词器、FA3 与 EAGLE 支持。27B 和 Qwen3.8 需要各自的参数依据。
+[run_server.sh](fp8/sglang/scripts/run_server.sh) 在现有容器或推理环境中直接启动 SGLang。确认权重为 35B-A3B FP8，检查分片索引、分词器、FA3 与 EAGLE 支持。27B 和 Qwen3.8 需要各自的参数依据。
 
 | 环境变量 | 默认值或含义 | 调整原则 |
 |---|---|---|
@@ -28,7 +28,7 @@ description: 在已有 SGLang 环境部署 Qwen3.6-35B-A3B FP8，配置可见卡
 
 ## 启动
 
-在 scripts 目录执行下列单卡示例。先按实际挂载修改 MODEL_PATH，核对显存余量。脚本使用 --trust-remote-code 和 0.0.0.0，先确认模型代码来源与网络访问范围。
+在 fp8/sglang/scripts 目录执行下列单卡示例。先按实际挂载修改 MODEL_PATH，核对显存余量。脚本使用 --trust-remote-code 和 0.0.0.0，先确认模型代码来源与网络访问范围。
 
 ~~~bash
 export MODEL_PATH=/public/ai_data/model/Qwen3.6-35B-A3B-FP8
