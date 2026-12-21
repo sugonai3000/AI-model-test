@@ -1,5 +1,9 @@
 # evalscope-accuracy
 
+## 1.2.0
+
+增加单次 evalscope perf，保留独立精度入口。
+
 ## 1.1.0
 
 补齐随包工具和操作示例，支持精度评测、MMLU-Pro 成绩复核。

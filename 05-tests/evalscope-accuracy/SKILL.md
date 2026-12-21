@@ -1,9 +1,23 @@
 ---
 name: evalscope-accuracy
-description: EvalScope 精度评测。适用于评测及成绩复核、CLI与耗时探针。
+description: 使用 evalscope perf 做单次推理性能测试，或用 evalscope eval 做精度评测和成绩复核。
 ---
 
-# EvalScope 精度评测
+# EvalScope 推理性能与精度评测
+
+## 单次性能测试
+
+先用 `evalscope perf --help` 核对版本参数，确认授权、完整聊天接口、分词器与上下文容量。默认输入 32000、输出 1024，需要至少 33024 token 并为模板留余量。示例分词器需核实与服务匹配，可用 TOKENIZER_PATH 指向本地目录。
+
+在 Skill 根目录执行 [perf.sh](scripts/perf.sh)。
+
+~~~bash
+MODEL=DeepSeek-V4-Pro API_URL=http://127.0.0.1:8000/v1/chat/completions PARALLEL=16 NUMBER=64 bash scripts/perf.sh
+~~~
+
+PARALLEL 是并发，NUMBER 是总请求数。用 prompt_tokens、completion_tokens 调整长度。默认生成带时间戳的日志，log_path 可指定新文件。核对失败数、吞吐和时延。
+
+## 精度评测
 
 执行前核对版本、样本、提示模板和评分器。按数据集逐轮汇总有效样本和失败项。对照原始日志复核成绩表，保留分学科证据。
 
