@@ -1,5 +1,9 @@
 # evalscope-accuracy
 
+## 1.2.1
+
+补充「选择 EvalScope 精度回归或单点性能测试」的执行条件、排障步骤及验收依据。
+
 ## 1.2.0
 
 增加单次 evalscope perf，保留独立精度入口。

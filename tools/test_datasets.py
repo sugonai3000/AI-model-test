@@ -18,7 +18,9 @@ def unpack(name):
     version = yaml.safe_load((Path('07-datasets') / name / 'manifest.yaml').read_text('utf8'))['version']
     with zipfile.ZipFile(f'dist/{name}-{version}.zip') as z:
         z.extractall(root)
-    return root / name / 'scripts'
+    scripts = root / name / 'scripts'
+    assert (scripts / 'inspect_jsonl.py').read_bytes() == Path('07-datasets/inspect_jsonl.py').read_bytes().replace(b'\r\n', b'\n')
+    return scripts
 
 
 def invoke(fn, args, reject=False):

@@ -5,6 +5,13 @@ description: AIClusterBench 评测。适用于Agent精度、性能与SLO。
 
 # AIClusterBench 评测
 
+## 选择 ACB 测试路径和复核 SLO
+
+- **执行前**　定长探测和独立种子复测按下文执行。离线精度选 acb-accuracy-suite，DeepSWE 补跑选 deepswe-acb-onepass，在线性能专项选 acb-infer-perf-test。
+- **异常处理**　退出码为零仍需检查任务 status 和结果完整性。环境失败、请求失败和未达 SLO 分开记录。
+- **验收与交付**　附最后通过点、首个失败点、独立复测种子和原始结果位置。未复测时只报候选点。
+
+
 SWE-bench Verified 单独运行。定长压测，分开记录阶梯探测和独立 seed 复测结果。
 
 ## 操作与判定

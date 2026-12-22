@@ -101,10 +101,10 @@ pending 表示当前打包版本待复测。
 
 | 分类 | Skill | 版本 | 随包验证 |
 |---|---|---|---|
-| 01-access | [cluster-access](01-access/cluster-access/SKILL.md) | 1.2.0 | pending |
+| 01-access | [cluster-access](01-access/cluster-access/SKILL.md) | 1.2.1 | pending |
 | 01-access | [sugon-eshell-tunnel](01-access/sugon-eshell-tunnel/SKILL.md) | 1.0.0 | pending |
 | 02-environment | [depthcrafter](02-environment/depthcrafter/SKILL.md) | 1.0.0 | pending |
-| 02-environment | [inference-preflight](02-environment/inference-preflight/SKILL.md) | 1.2.0 | pending |
+| 02-environment | [inference-preflight](02-environment/inference-preflight/SKILL.md) | 1.2.1 | pending |
 | 02-environment | [m2svid](02-environment/m2svid/SKILL.md) | 1.0.0 | pending |
 | 02-environment | [propainter](02-environment/propainter/SKILL.md) | 1.0.0 | pending |
 | 02-environment | [sam2](02-environment/sam2/SKILL.md) | 1.0.0 | pending |
@@ -113,22 +113,22 @@ pending 表示当前打包版本待复测。
 | 02-environment | [stereocrafter](02-environment/stereocrafter/SKILL.md) | 1.0.0 | pending |
 | 02-environment | [stereopilot](02-environment/stereopilot/SKILL.md) | 1.0.0 | pending |
 | 02-environment | [video-depth-anything](02-environment/video-depth-anything/SKILL.md) | 1.0.0 | pending |
-| 03-models | [deepseek-v41-deploy](03-models/deepseek-v41-deploy/SKILL.md) | 1.3.0 | pending |
-| 03-models | [glm53-deploy](03-models/glm53-deploy/SKILL.md) | 1.4.0 | pending |
-| 03-models | [kimi26-deploy](03-models/kimi26-deploy/SKILL.md) | 1.2.0 | pending |
-| 03-models | [qwen36-deploy](03-models/qwen36-deploy/SKILL.md) | 1.2.0 | pending |
-| 03-models | [step5-deploy](03-models/step5-deploy/SKILL.md) | 1.3.0 | pending |
-| 04-ops | [sglang-pd-health](04-ops/sglang-pd-health/SKILL.md) | 1.2.0 | pending |
+| 03-models | [deepseek-v41-deploy](03-models/deepseek-v41-deploy/SKILL.md) | 1.3.1 | pending |
+| 03-models | [glm53-deploy](03-models/glm53-deploy/SKILL.md) | 1.4.1 | pending |
+| 03-models | [kimi26-deploy](03-models/kimi26-deploy/SKILL.md) | 1.2.1 | pending |
+| 03-models | [qwen36-deploy](03-models/qwen36-deploy/SKILL.md) | 1.2.1 | pending |
+| 03-models | [step5-deploy](03-models/step5-deploy/SKILL.md) | 1.3.1 | pending |
+| 04-ops | [sglang-pd-health](04-ops/sglang-pd-health/SKILL.md) | 1.2.1 | pending |
 | 05-tests | [acb-accuracy-suite](05-tests/acb-accuracy-suite/SKILL.md) | 1.0.0 | pending |
 | 05-tests | [acb-infer-perf-test](05-tests/acb-infer-perf-test/SKILL.md) | 1.0.0 | pending |
-| 05-tests | [aiclusterbench](05-tests/aiclusterbench/SKILL.md) | 1.1.0 | pending |
-| 05-tests | [aisbench](05-tests/aisbench/SKILL.md) | 1.2.0 | pending |
+| 05-tests | [aiclusterbench](05-tests/aiclusterbench/SKILL.md) | 1.1.1 | pending |
+| 05-tests | [aisbench](05-tests/aisbench/SKILL.md) | 1.2.1 | pending |
 | 05-tests | [dcu-deepep-perf-test](05-tests/dcu-deepep-perf-test/SKILL.md) | 1.0.0 | pending |
 | 05-tests | [deepswe-acb-onepass](05-tests/deepswe-acb-onepass/SKILL.md) | 1.0.0 | pending |
-| 05-tests | [evalscope-accuracy](05-tests/evalscope-accuracy/SKILL.md) | 1.2.0 | pending |
-| 05-tests | [vllm-bench](05-tests/vllm-bench/SKILL.md) | 1.2.0 | pending |
-| 06-reports | [inference-report](06-reports/inference-report/SKILL.md) | 1.1.0 | pending |
-| 07-datasets | [dataset-download](07-datasets/dataset-download/SKILL.md) | 1.0.0 | pending |
-| 07-datasets | [dataset-synthesis](07-datasets/dataset-synthesis/SKILL.md) | 1.0.0 | pending |
+| 05-tests | [evalscope-accuracy](05-tests/evalscope-accuracy/SKILL.md) | 1.2.1 | pending |
+| 05-tests | [vllm-bench](05-tests/vllm-bench/SKILL.md) | 1.2.1 | pending |
+| 06-reports | [inference-report](06-reports/inference-report/SKILL.md) | 1.1.1 | pending |
+| 07-datasets | [dataset-download](07-datasets/dataset-download/SKILL.md) | 1.0.1 | pending |
+| 07-datasets | [dataset-synthesis](07-datasets/dataset-synthesis/SKILL.md) | 1.0.1 | pending |
 
 </details>

@@ -13,6 +13,8 @@ for name,(d,m) in skills.items():
     for p in files:
         if p==Path('AGENTS.md') or p.parts[0]=='standards' or (p.parts[0]=='common' and p.name in m['common']):
             paths[p]=p
+    if name in {"dataset-download", "dataset-synthesis"}:
+        paths[Path("07-datasets/inspect_jsonl.py")] = Path("scripts/inspect_jsonl.py")
     dest = Path('dist')/(name+'-'+m['version']+'.zip')
     with zipfile.ZipFile(dest,'w',zipfile.ZIP_DEFLATED) as z:
         for src,rel in paths.items():

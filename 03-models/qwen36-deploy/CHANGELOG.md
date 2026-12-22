@@ -1,5 +1,9 @@
 # qwen36-deploy
 
+## 1.2.1
+
+补充「在已有 SGLang 环境启动 Qwen3.6-35B-A3B」的执行条件、排障步骤及验收依据。
+
 ## 1.2.0
 
 原 scripts 目录迁至 `fp8/sglang/scripts`，启动脚本和配置保持不变。

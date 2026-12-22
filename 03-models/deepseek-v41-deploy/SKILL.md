@@ -5,6 +5,13 @@ description: 部署和巡检 DeepSeek V4.1 Flash-1017 W8A8 的 SGLang 1P1D 服�
 
 # DeepSeek V4.1 1P1D 部署
 
+## 部署或恢复 DeepSeek V4.1 Flash-1017 的 1P1D 服务
+
+- **执行前**　按四节点十六卡方案核对 P、D 各自的 rank、主地址和权重版本。先确认容器来自 Docker 还是 Kubernetes。
+- **异常处理**　Router 可达但首个请求卡住时，按同一时间窗查 P 接收、KV 传输、D 解码。只缺一侧就绪时保留另一侧日志，避免重复启动。
+- **验收与交付**　记录两组就绪状态和 Router 后端。获准发送短请求后核对模型名与非空输出，未发请求时只报告就绪状态。
+
+
 选择四节点 1P1D，按已分配容器使用 Docker 或 Kubernetes，先核对已有服务。
 
 收到部署请求后，读取本目录的 manifest.yaml 和 `common/deployment.md`（源码仓库用 `../../common/deployment.md`），按下方方案自行完成检查、配置、启动与验收。仅在现场信息不足时集中询问。

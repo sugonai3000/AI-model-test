@@ -5,6 +5,13 @@ description: 部署和巡检 GLM-5.3 的 Docker FP8、Kubernetes PD 和 W4A8 3P1
 
 # GLM-5.3 多机 PD 分离
 
+## 按量化和已有资源选择 GLM-5.3 入口
+
+- **执行前**　W4A8 3P1D 先核对已有 11 个 Pod 与角色表。FP8 按 Docker 或 Kubernetes 选择入口，分别核对实际拓扑。
+- **异常处理**　Pod 名称变化时重新核对 IP、角色和容器。日志仍在读权重时继续观察。共享服务巡检用 verify.sh --no-flush（仅 FP8 Kubernetes）。
+- **验收与交付**　W4A8 保留拓扑、派发结果和 validate_service.py 输出。FP8 核对各组和 Router 注册，单独报告端到端验证状态。
+
+
 W4A8 优先用已有 Pod 的 3P1D 自动编排，必须通过专用验收。FP8 按运行环境选择 Docker 3P1D 或 Kubernetes 2P1D 示例。
 
 收到部署请求后，读取本目录的 manifest.yaml 和 `common/deployment.md`（源码仓库用 `../../common/deployment.md`），按下方方案自行完成检查、配置、启动与验收。仅在现场信息不足时集中询问。
